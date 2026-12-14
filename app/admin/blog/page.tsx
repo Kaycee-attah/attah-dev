@@ -167,10 +167,10 @@ export default function AdminBlog() {
                 display: 'flex', alignItems: 'center', gap: '8px',
                 padding: '8px 10px', borderRadius: '7px',
                 fontSize: '13px',
-                color: (item as any).active ? 'var(--text-primary)' : 'var(--text-dim)',
-                background: (item as any).active ? 'var(--bg-elevated)' : 'transparent',
+                color: ('active' in item && item.active) ? 'var(--text-primary)' : 'var(--text-dim)',
+                background: ('active' in item && item.active) ? 'var(--bg-elevated)' : 'transparent',
                 textDecoration: 'none',
-                fontWeight: (item as any).active ? 500 : 400,
+                fontWeight: ('active' in item && item.active) ? 500 : 400,
                 marginBottom: '1px',
               }}
             >

@@ -189,7 +189,7 @@ export default function BusinessBuilder() {
 
     // Track per-question answer
     trackEvent(
-      `phase1_q${currentQ + 1}_answer` as any,
+      `phase1_q${currentQ + 1}_answer`,
       sessionId,
       { answer: finalAnswer, device: getDeviceType() }
     )
@@ -640,7 +640,7 @@ export default function BusinessBuilder() {
             Good. Now let me go deeper.
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.7, marginBottom: '20px' }}>
-            Based on what you've told me, I have a few more specific questions. These are different: they're based on your actual situation, not a generic template.
+            Based on what you&apos;ve told me, I have a few more specific questions. These are different: they&apos;re based on your actual situation, not a generic template.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'left' }}>
             {Object.entries(answers).slice(0, 4).map(([key, val]) => (
@@ -672,7 +672,7 @@ export default function BusinessBuilder() {
                 Your strategy is ready.
                 </h2>
                 <p style={{ fontSize: '14px', lineHeight: 1.75, color: 'var(--text-dim)', marginBottom: '28px' }}>
-                Before you see your results, let me know who I'm talking to. I'll reach out personally to walk you through it.
+                Before you see your results, let me know who I&apos;m talking to. I&apos;ll reach out personally to walk you through it.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -914,7 +914,7 @@ export default function BusinessBuilder() {
             Building your product strategy...
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.7 }}>
-            Analysing everything you've told me and putting together a strategy that's specific to your situation. This takes about 15 seconds.
+            Analysing everything you&apos;ve told me and putting together a strategy that&apos;s specific to your situation. This takes about 15 seconds.
           </p>
         </div>
       )}
@@ -1015,7 +1015,7 @@ export default function BusinessBuilder() {
           {/* UNFAIR ADVANTAGE */}
           <div style={{ background: 'var(--bg-surface)', border: '0.5px solid rgba(245,158,11,0.15)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: 'var(--amber)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '7px' }}>⚡ Your unfair advantage</div>
-            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.7, fontStyle: 'italic' }}>"{results.unfairAdvantage}"</p>
+            <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.7, fontStyle: 'italic' }}>&ldquo;{results.unfairAdvantage}&rdquo;</p>
           </div>
 
           {/* ATTAH'S NOTE */}
@@ -1080,7 +1080,7 @@ export default function BusinessBuilder() {
                 }}
               >
                 I build production-grade web applications for businesses that want to grow online.
-                If you liked this tool, there's a lot more to see.
+                If you liked this tool, there&apos;s a lot more to see.
               </p>
             </div>
             <div
@@ -1127,7 +1127,7 @@ export default function BusinessBuilder() {
               >
                 My story →
               </a>
-              <a
+              <Link
                 href="/"
                 style={{
                   padding: '8px 14px',
@@ -1145,7 +1145,7 @@ export default function BusinessBuilder() {
                 }}
               >
                 attah.dev →
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -1165,7 +1165,7 @@ export default function BusinessBuilder() {
               rel="noopener noreferrer"
               style={{ flex: 1, minWidth: '200px', display: 'block', textAlign: 'center', padding: '14px', background: 'var(--amber)', color: 'var(--bg-base)', borderRadius: '8px', fontSize: '14px', fontWeight: 700, textDecoration: 'none', fontFamily: 'var(--font-sans)' }}
             >
-              Let's build this together → Book a free 20min call
+              Let&apos;s build this together → Book a free 20min call
             </a>
             <button
               onClick={resetAll}

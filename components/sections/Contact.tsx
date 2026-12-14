@@ -229,9 +229,12 @@ export default function Contact() {
       <div
         style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 320px',
+            gridTemplateColumns: 'minmax(0, 1fr) 320px',
             gap: '32px',
             alignItems: 'start',
+            // The cards slide in from the right; don't let that widen the page on phones.
+            overflowX: 'clip',
+            overflowClipMargin: '8px',
         }}
         className="contact-grid"
       >

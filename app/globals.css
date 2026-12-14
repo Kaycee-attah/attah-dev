@@ -291,7 +291,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ─── PROJECTS RESPONSIVE ────────────────────────────────── */
 @media (max-width: 768px) {
   .projects-panel {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 
@@ -322,7 +322,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ─── CONTACT RESPONSIVE ─────────────────────────────────── */
 @media (max-width: 768px) {
   .contact-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
   .form-row {
     grid-template-columns: 1fr !important;

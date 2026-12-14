@@ -94,7 +94,7 @@ export default function Projects() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '240px 1fr',
+          gridTemplateColumns: '240px minmax(0, 1fr)',
           border: '0.5px solid var(--border)',
           borderRadius: '12px',
           overflow: 'hidden',

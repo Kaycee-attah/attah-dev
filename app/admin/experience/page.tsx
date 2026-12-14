@@ -140,7 +140,7 @@ export default function AdminExperience() {
             { label: 'Blog', href: '/admin/blog', icon: '✍️' },
             { label: 'Services', href: '/admin/services', icon: '🔧' },
           ].map((item) => (
-            <Link key={item.href} href={item.href} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: '7px', fontSize: '13px', color: (item as any).active ? 'var(--text-primary)' : 'var(--text-dim)', background: (item as any).active ? 'var(--bg-elevated)' : 'transparent', textDecoration: 'none', fontWeight: (item as any).active ? 500 : 400, marginBottom: '1px' }}>
+            <Link key={item.href} href={item.href} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', borderRadius: '7px', fontSize: '13px', color: ('active' in item && item.active) ? 'var(--text-primary)' : 'var(--text-dim)', background: ('active' in item && item.active) ? 'var(--bg-elevated)' : 'transparent', textDecoration: 'none', fontWeight: ('active' in item && item.active) ? 500 : 400, marginBottom: '1px' }}>
               <span>{item.icon}</span>{item.label}
             </Link>
           ))}
@@ -239,7 +239,7 @@ export default function AdminExperience() {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px' }}>
                 <div>
                   <label style={labelStyle}>Status</label>
-                  <select style={{ ...inputStyle }} value={editing.status || 'completed'} onChange={(e) => setEditing({ ...editing, status: e.target.value as any })}>
+                  <select style={{ ...inputStyle }} value={editing.status || 'completed'} onChange={(e) => setEditing({ ...editing, status: e.target.value as typeof editing.status })}>
                     <option value="current">Current</option>
                     <option value="completed">Completed</option>
                     <option value="hardware">Hardware</option>

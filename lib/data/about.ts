@@ -117,7 +117,7 @@ export const storyChapters = [
     chapter: '01',
     title: 'It started with hardware',
     body:
-      'I started Computer Engineering at Redeemer\'s University in 2021 expecting to build circuits and program microcontrollers. And I did. SIWES at ROLOF Institute had me building automated irrigation systems, obstacle avoidance devices, and sound-controlled automation in C++ and Python. That foundation of thinking at the hardware level (understanding memory, performance, and how software touches physical systems) is something I carry into every frontend decision I make today.',
+      'I started Computer Engineering at Redeemer\'s University in 2021 expecting to build circuits and program microcontrollers. And I did. SIWES at ROLOF Institute had me building automated irrigation systems, obstacle avoidance devices, and sound-controlled automation in C++ and Python. My final-year project was an ESP32 vital-signs monitor for new mothers, and I later built SpeedGuard, a Raspberry Pi speed camera that reads number plates with OpenCV and EasyOCR. That foundation of thinking at the hardware level (understanding memory, performance, and how software touches physical systems) is something I carry into every frontend decision I make today.',
     highlight: 'C++ and Python',
   },
   {
@@ -133,8 +133,8 @@ export const storyChapters = [
     chapter: '03',
     title: 'Production experience before graduation',
     body:
-      'Most students graduate without touching production code. I joined Oneflare Technologies in March 2026 as a Frontend Engineer while still finishing my degree. I shipped 11 live report pages for a hotel management system, authored 30+ TanStack Query hooks, built across 9 operational modules, and resolved 12+ production bugs. Real deadlines, real users, real consequences.',
-    highlight: '11 live report pages',
+      'Most students graduate without touching production code. I joined Oneflare Technologies in March 2026 as a Frontend Engineer while still finishing my degree. On Chekka, our hotel-operations platform, I have written 176 of the team\'s 381 commits (about 90,000 lines): report pages, multi-wallet payments, permissions, and the offline layer that keeps the front desk working when the internet drops. Real deadlines, real users, real consequences.',
+    highlight: '176 of the team\'s 381 commits',
   },
   {
     id: 'backend',

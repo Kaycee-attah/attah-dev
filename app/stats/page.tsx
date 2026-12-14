@@ -2,10 +2,22 @@
 
 import { useEffect, useState } from 'react'
 
+type Pair = [string, number]
+type Stats = {
+  todayCount: number
+  weekCount: number
+  monthCount: number
+  topPages: Pair[]
+  topReferrers: Pair[]
+  devices: Pair[]
+  countries: Pair[]
+  recent: { id: string; pathname: string; ts: string; country?: string; device?: string; browser?: string }[]
+}
+
 export default function StatsPage() {
   const [password, setPassword] = useState('')
   const [authed, setAuthed] = useState(false)
-  const [stats, setStats] = useState<any>(null)
+  const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -44,7 +56,7 @@ export default function StatsPage() {
     marginBottom: '8px',
   }
 
-  if (!authed) {
+  if (!authed || !stats) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '12px', padding: '32px', width: '100%', maxWidth: '320px' }}>
@@ -163,7 +175,7 @@ export default function StatsPage() {
               </tr>
             </thead>
             <tbody>
-              {stats.recent.map((row: any) => (
+              {stats.recent.map((row) => (
                 <tr key={row.id} style={{ borderBottom: '0.5px solid var(--border)' }}>
                   <td style={{ padding: '8px 10px', color: 'var(--text-secondary)', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.pathname}</td>
                   <td style={{ padding: '8px 10px', color: 'var(--text-dim)' }}>{row.country || '–'}</td>

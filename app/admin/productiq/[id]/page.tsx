@@ -467,7 +467,7 @@ export default async function LeadDetailPage({
               ⚡ Unfair advantage
             </div>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.7, fontStyle: 'italic' }}>
-              "{results.unfairAdvantage}"
+              &ldquo;{results.unfairAdvantage}&rdquo;
             </p>
           </div>
 
@@ -490,7 +490,7 @@ export default async function LeadDetailPage({
                 marginBottom: '8px',
               }}
             >
-              Attah's note
+              Attah&apos;s note
             </div>
             <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.8 }}>
               {results.attahNote}

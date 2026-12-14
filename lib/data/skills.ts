@@ -12,7 +12,7 @@ export const skillGroups = [
     colorBorder: 'rgba(96,165,250,0.2)',
     skills: [
       { name: 'React',           level: 95 },
-      { name: 'Next.js 14',      level: 92 },
+      { name: 'Next.js',         level: 92 },
       { name: 'TypeScript',      level: 88 },
       { name: 'Vue 3',           level: 82 },
       { name: 'Angular 17+',     level: 75 },
@@ -78,15 +78,16 @@ export const skillGroups = [
   },
   {
     id: 'other',
-    label: 'Other',
+    label: 'Hardware & other',
     color: '#f59e0b',
     colorBg: 'rgba(245,158,11,0.08)',
     colorBorder: 'rgba(245,158,11,0.2)',
     skills: [
+      { name: 'Python',          level: 65 },
       { name: 'C++',             level: 72 },
-      { name: 'Arduino / IoT',   level: 70 },
+      { name: 'Raspberry Pi / OpenCV', level: 62 },
+      { name: 'ESP32 / Arduino', level: 70 },
       { name: 'WCAG AA',         level: 85 },
-      { name: 'Python',          level: 60 },
     ],
   },
 ]
