@@ -152,7 +152,7 @@ export default function CommitGenerator() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }} className="commit-grid">
 
-        {/* LEFT — INPUT */}
+        {/* LEFT: INPUT */}
         <div>
           <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '6px' }}>
             {mode === 'diff' ? 'Git diff output' : 'What did you change?'}
@@ -163,7 +163,7 @@ export default function CommitGenerator() {
             rows={10}
             placeholder={mode === 'diff'
               ? 'Paste your git diff here...\n\ndiff --git a/components/Dropdown.tsx b/components/Dropdown.tsx\n@@ -12,6 +12,14 @@\n+  useEffect(() => {\n+    document.addEventListener(\'mousedown\', handleClick)\n+  }, [])'
-              : 'Describe what you changed in plain English...\n\nExamples:\n— Fixed the dropdown not closing when clicking outside\n— Added dark mode toggle to the navbar\n— Refactored the auth flow to use a custom hook\n— Updated dependencies and fixed security vulnerabilities'
+              : 'Describe what you changed in plain English...\n\nExamples:\n- Fixed the dropdown not closing when clicking outside\n- Added dark mode toggle to the navbar\n- Refactored the auth flow to use a custom hook\n- Updated dependencies and fixed security vulnerabilities'
             }
             style={{ width: '100%', padding: '12px 14px', background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '8px', fontSize: mode === 'diff' ? '11px' : '13px', color: 'var(--text-primary)', fontFamily: mode === 'diff' ? 'var(--font-mono)' : 'var(--font-sans)', outline: 'none', resize: 'vertical', lineHeight: 1.65, boxSizing: 'border-box' }}
           />
@@ -181,7 +181,7 @@ export default function CommitGenerator() {
               >
                 <option value="auto">Auto-detect</option>
                 {COMMIT_TYPES.filter(t => t !== 'auto').map(t => (
-                  <option key={t} value={t}>{t} — {TYPE_DESCRIPTIONS[t]}</option>
+                  <option key={t} value={t}>{t}: {TYPE_DESCRIPTIONS[t]}</option>
                 ))}
               </select>
             </div>
@@ -260,7 +260,7 @@ export default function CommitGenerator() {
           </div>
         </div>
 
-        {/* RIGHT — OUTPUT */}
+        {/* RIGHT: OUTPUT */}
         <div>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '8px' }}>
             Generated commit

@@ -70,7 +70,7 @@ export default function Blog() {
 
       {posts.length === 0 ? (
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-ghost)', padding: '40px 0' }}>
-          No posts yet — check back soon.
+          No posts yet. Check back soon.
         </div>
       ) : (
         <div

@@ -233,7 +233,7 @@ export default function AdminExperience() {
                 </div>
                 <div>
                   <label style={labelStyle}>Period</label>
-                  <input style={inputStyle} value={editing.period || ''} onChange={(e) => setEditing({ ...editing, period: e.target.value })} placeholder="Mar 2026 — Present" />
+                  <input style={inputStyle} value={editing.period || ''} onChange={(e) => setEditing({ ...editing, period: e.target.value })} placeholder="Mar 2026 – Present" />
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px' }}>

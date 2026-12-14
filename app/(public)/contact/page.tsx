@@ -211,7 +211,7 @@ export default function ContactPage() {
           }}
         >
           Whether you&apos;re hiring, have a project in mind, or just want
-          to connect —{' '}
+          to connect?{' '}
           <strong style={{ color: 'var(--text-secondary)' }}>
             I&apos;d love to hear from you.
           </strong>{' '}
@@ -487,7 +487,7 @@ export default function ContactPage() {
                 </label>
                 <textarea
                   rows={6}
-                  placeholder="Tell me about the role, project, or whatever's on your mind. The more detail the better — I'll respond thoughtfully."
+                  placeholder="Tell me about the role, project, or whatever's on your mind. The more detail the better. I'll respond thoughtfully."
                   value={formData.message}
                   onChange={(e) => {
                     setFormData({ ...formData, message: e.target.value })
@@ -881,7 +881,7 @@ export default function ContactPage() {
                   marginBottom: '1px',
                 }}
               >
-                Download CV — PDF
+                Download CV (PDF)
               </p>
               <p style={{ fontSize: '11px', color: 'var(--text-ghost)' }}>
                 Last updated May 2026

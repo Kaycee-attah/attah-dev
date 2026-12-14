@@ -42,7 +42,7 @@ export default function Hero() {
         }}
       />
 
-      {/* ── TOP ROW — left content + right photo/code ──────── */}
+      {/* ── TOP ROW: left content + right photo/code ──────── */}
       <div
         style={{
           display: 'flex',
@@ -79,7 +79,7 @@ export default function Hero() {
                 flexShrink: 0,
               }}
             />
-            Frontend Developer
+            Full-Stack Developer
           </div>
 
           {/* NAME */}
@@ -124,10 +124,9 @@ export default function Hero() {
                 fontWeight: 600,
               }}
             >
-              fast, accessible, production-grade interfaces
+              fast, accessible, production-grade products
             </strong>
-            {' '}— from 3D furniture configurators and fintech
-            dashboards to demographic intelligence APIs.
+            : from an offline-first hotel SaaS and a live tutoring platform on web and Android to native Kotlin apps and realtime APIs.
             Based in Nigeria, built for the world.
           </p>
 
@@ -165,7 +164,7 @@ export default function Hero() {
         </div>
         {/* ── END LEFT COLUMN ────────────────────────────── */}
 
-        {/* ── RIGHT COLUMN — photo + code card ────────────── */}
+        {/* ── RIGHT COLUMN: photo + code card ────────────── */}
         <div
           style={{
             display: 'flex',
@@ -302,7 +301,7 @@ export default function Hero() {
         />
       </div>
 
-      {/* ── BOTTOM ROW — stack tags + socials ────────────────── */}
+      {/* ── BOTTOM ROW: stack tags + socials ────────────────── */}
       <div
         style={{
           display: 'flex',
@@ -374,7 +373,7 @@ export default function Hero() {
         }}
       >
 
-        {/* LEFT — location */}
+        {/* LEFT: location */}
         <p
           style={{
             fontFamily: 'var(--font-mono)',
@@ -383,10 +382,10 @@ export default function Hero() {
             margin: 0,
           }}
         >
-          Osun, Nigeria · Open to remote · NYSC PPA
+          Lagos, Nigeria · Open to remote · NYSC PPA
         </p>
 
-        {/* RIGHT — scroll indicator */}
+        {/* RIGHT: scroll indicator */}
         <div
           style={{
             display: 'flex',

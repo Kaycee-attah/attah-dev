@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { experiencePageData } from '@/lib/data/experience'
+import {
+  experiencePageData,
+  experiences as staticExperiences,
+  education as staticEducation,
+} from '@/lib/data/experience'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -30,6 +34,33 @@ interface EducationEntry {
   gpa: string
   gpa_max: string
   tags: string[]
+}
+
+// lib/data/experience.ts in the database's shape, used when the database is
+// unreachable or empty so the page never renders blank.
+const FALLBACK_EXPERIENCES: ExperienceEntry[] = staticExperiences.map((e, i) => ({
+  id: e.id,
+  role: e.role,
+  company: e.company,
+  location: e.location,
+  period: e.period,
+  status: e.status as ExperienceEntry['status'],
+  status_label: e.statusLabel,
+  bullets: e.bullets,
+  stack: e.stack,
+  stack_lit: e.stackLit,
+  sort_order: i,
+}))
+
+const FALLBACK_EDUCATION: EducationEntry = {
+  id: 'education',
+  degree: staticEducation.degree,
+  school: staticEducation.school,
+  period: staticEducation.period,
+  status: staticEducation.status,
+  gpa: staticEducation.gpa,
+  gpa_max: staticEducation.gpaMax,
+  tags: staticEducation.tags,
 }
 
 const STATUS_STYLES: Record<string, { bg: string; border: string; color: string }> = {
@@ -60,10 +91,15 @@ export default function ExperiencePage() {
     fetch('/api/admin/experience')
       .then((r) => r.json())
       .then((data) => {
-        setExperiences(data.experiences || [])
-        setEducation(data.education || null)
-        setLoading(false)
+        const rows: ExperienceEntry[] = data.experiences || []
+        setExperiences(rows.length ? rows : FALLBACK_EXPERIENCES)
+        setEducation(data.education || FALLBACK_EDUCATION)
       })
+      .catch(() => {
+        setExperiences(FALLBACK_EXPERIENCES)
+        setEducation(FALLBACK_EDUCATION)
+      })
+      .finally(() => setLoading(false))
   }, [])
 
   useEffect(() => {

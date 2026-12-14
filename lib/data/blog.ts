@@ -38,13 +38,13 @@ export const blogPosts = [
     readTime: '~5 min read',
     title: 'WCAG AA in practice: verifying 21 colour pairs by hand',
     excerpt:
-      'I found a contrast failure at 4.37:1 — below the 4.5:1 minimum — and fixed it without a single automated tool. Here\'s the maths behind accessible colour contrast and why I do it manually.',
+      'I found a contrast failure at 4.37:1 (below the 4.5:1 minimum) and fixed it without a single automated tool. Here\'s the maths behind accessible colour contrast and why I do it manually.',
     codePreview: [
       { tokens: [{ text: '// Contrast ratio formula', color: '#374151' }] },
       { tokens: [{ text: 'const ', color: '#c084fc' }, { text: 'ratio', color: '#e5e7eb' }, { text: ' = ', color: '#67e8f9' }, { text: '(L1 + 0.05)', color: '#60a5fa' }] },
       { tokens: [{ text: '             / ', color: '#67e8f9' }, { text: '(L2 + 0.05)', color: '#60a5fa' }] },
-      { tokens: [{ text: '// 4.37:1 — FAIL (min 4.5:1)', color: '#ef4444' }] },
-      { tokens: [{ text: '// 5.2:1  — PASS', color: '#4ade80' }] },
+      { tokens: [{ text: '// 4.37:1  FAIL (min 4.5:1)', color: '#ef4444' }] },
+      { tokens: [{ text: '// 5.2:1   PASS', color: '#4ade80' }] },
     ],
   },
   {
@@ -57,11 +57,11 @@ export const blogPosts = [
     status: 'In progress',
     date: 'Coming soon',
     readTime: '~6 min read',
-    title: 'Building my portfolio like a product — PRD first, then design',
+    title: 'Building my portfolio like a product: PRD first, then design',
     excerpt:
       'Most developers open a code editor and start building. I wrote a PRD, designed every section before writing a line of code, then built. Here\'s why that changed everything about how the portfolio turned out.',
     codePreview: [
-      { tokens: [{ text: '## PRD — attah.dev', color: '#f59e0b' }] },
+      { tokens: [{ text: '## PRD: attah.dev', color: '#f59e0b' }] },
       { tokens: [{ text: 'Goal: ', color: '#60a5fa' }, { text: '3 audiences', color: '#e5e7eb' }] },
       { tokens: [{ text: 'Phase 1: ', color: '#60a5fa' }, { text: 'Design all sections', color: '#e5e7eb' }] },
       { tokens: [{ text: 'Phase 2: ', color: '#60a5fa' }, { text: 'Build with data layer', color: '#e5e7eb' }] },

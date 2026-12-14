@@ -4,27 +4,28 @@
 // from the database instead. The Hero component won't change.
 
 export const heroData = {
-  tag: 'Frontend Developer',
+  tag: 'Full-Stack Developer',
   name: {
     first: 'Attah',
     last: 'Kelechi.',
   },
   description:
-    'I build fast, accessible, production-grade interfaces — from 3D furniture configurators and fintech dashboards to demographic intelligence APIs. Based in Nigeria, built for the world.',
+    'I build fast, accessible, production-grade products: from an offline-first hotel SaaS and a live tutoring platform on web and Android to native Kotlin apps and realtime APIs. Based in Nigeria, built for the world.',
   descriptionHighlight:
-    'fast, accessible, production-grade interfaces',
-  location: 'Osun, Nigeria · Open to remote · NYSC PPA',
+    'fast, accessible, production-grade products',
+  location: 'Lagos, Nigeria · Open to remote · NYSC PPA',
   cvPath: '/cv/attah-kelechi-cv.pdf',
   photoPath: '/images/kelechi.jpeg',
-  photoAlt: 'Attah Kelechi — Frontend Developer',
+  photoAlt: 'Attah Kelechi | Full-Stack Developer',
 }
 
 export const stackTags = [
   { label: 'React',          active: true  },
   { label: 'Next.js 14',     active: true  },
   { label: 'TypeScript',     active: true  },
-  { label: 'Vue 3',          active: false },
-  { label: 'Angular 17+',    active: false },
+  { label: 'Node.js',        active: false },
+  { label: 'Convex',         active: false },
+  { label: 'Kotlin',         active: false },
   { label: 'Three.js',       active: false },
   { label: 'TanStack Query', active: false },
   { label: 'Tailwind CSS',   active: false },
@@ -55,7 +56,7 @@ export const codeLines = [
   [
     { text: '  role',       color: '#60a5fa' },
     { text: ':',            color: '#67e8f9' },
-    { text: ' "Frontend"',  color: '#86efac' },
+    { text: ' "Full-stack"', color: '#86efac' },
     { text: ',',            color: '#67e8f9' },
   ],
   [

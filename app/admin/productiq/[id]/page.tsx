@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { supabaseAdmin } from '@/lib/supabase'
+import { db } from '@/lib/db'
 import { phase1Questions } from '@/lib/data/business-builder'
 
 export default async function LeadDetailPage({
@@ -10,13 +10,9 @@ export default async function LeadDetailPage({
 }) {
   const { id } = await params
 
-  const { data: lead, error } = await supabaseAdmin
-    .from('productiq_leads')
-    .select('*')
-    .eq('id', id)
-    .single()
-
-  if (error || !lead) notFound()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const lead = (await db.get('productiq_leads', id).catch(() => null)) as any
+  if (!lead) notFound()
 
   const getQuestion = (questionId: string) =>
     phase1Questions.find((q) => q.id === questionId)?.question || questionId
@@ -152,7 +148,7 @@ export default async function LeadDetailPage({
             textTransform: 'uppercase',
           }}
         >
-          Phase 1 — Foundation answers
+          Phase 1: Foundation answers
         </div>
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           {Object.entries(lead.phase1_answers || {}).map(([key, val]) => (
@@ -204,7 +200,7 @@ export default async function LeadDetailPage({
               textTransform: 'uppercase',
             }}
           >
-            Phase 2 — Deep dive answers
+            Phase 2: Deep dive answers
           </div>
           <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {Object.entries(lead.phase2_answers || {}).map(([key, val]) => (

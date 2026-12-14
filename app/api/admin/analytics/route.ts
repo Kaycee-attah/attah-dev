@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server'
-import { supabaseAdmin } from '@/lib/supabase'
+import { db } from '@/lib/db'
 
 export async function GET() {
   // ── EVENT COUNTS ────────────────────────────────────────────
-  const { data: events } = await supabaseAdmin
-    .from('productiq_analytics')
-    .select('event, device')
+  const events = (await db.list('productiq_analytics', { fields: ['event', 'device'] }).catch(() => ({ rows: [] }))).rows as Array<{ event: string; device?: string }>
 
   const counts: Record<string, number> = {
     page_view: 0,
@@ -29,9 +27,8 @@ export async function GET() {
   })
 
   // ── LEADS ───────────────────────────────────────────────────
-  const { data: leads } = await supabaseAdmin
-    .from('productiq_leads')
-    .select('*')
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const leads = (await db.list('productiq_leads').catch(() => ({ rows: [] }))).rows as any[]
 
   const totalLeads = leads?.length || 0
 

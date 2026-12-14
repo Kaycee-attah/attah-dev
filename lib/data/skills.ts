@@ -19,6 +19,21 @@ export const skillGroups = [
       { name: 'Tailwind CSS',    level: 90 },
       { name: 'Framer Motion',   level: 78 },
       { name: 'Three.js',        level: 70 },
+      { name: 'PWA / Service workers', level: 82 },
+    ],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile',
+    color: '#2dd4bf',
+    colorBg: 'rgba(45,212,191,0.08)',
+    colorBorder: 'rgba(45,212,191,0.2)',
+    skills: [
+      { name: 'Kotlin',          level: 75 },
+      { name: 'Jetpack Compose', level: 75 },
+      { name: 'Capacitor',       level: 82 },
+      { name: 'Media3 / ExoPlayer', level: 70 },
+      { name: 'Flutter',         level: 55 },
     ],
   },
   {
@@ -33,6 +48,10 @@ export const skillGroups = [
       { name: 'PostgreSQL',      level: 75 },
       { name: 'REST APIs',       level: 85 },
       { name: 'Firebase',        level: 72 },
+      { name: 'Convex',          level: 85 },
+      { name: 'Hono + OpenAPI',  level: 75 },
+      { name: 'Drizzle / PostGIS', level: 68 },
+      { name: 'WebRTC',          level: 72 },
     ],
   },
   {
@@ -51,6 +70,10 @@ export const skillGroups = [
       { name: 'Axios',          level: 85 },
       { name: 'Vite',           level: 82 },
       { name: 'Recharts',       level: 75 },
+      { name: 'Vitest',         level: 82 },
+      { name: 'Playwright',     level: 80 },
+      { name: 'Cloudflare (R2, Workers)', level: 70 },
+      { name: 'Claude API & Claude Code', level: 88 },
     ],
   },
   {
@@ -61,7 +84,6 @@ export const skillGroups = [
     colorBorder: 'rgba(245,158,11,0.2)',
     skills: [
       { name: 'C++',             level: 72 },
-      { name: 'Flutter',         level: 55 },
       { name: 'Arduino / IoT',   level: 70 },
       { name: 'WCAG AA',         level: 85 },
       { name: 'Python',          level: 60 },

@@ -1,10 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@supabase/supabase-js'
-
-const supabaseAdmin = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
+import { db } from '@/lib/db'
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
@@ -22,17 +17,14 @@ export async function GET(req: NextRequest) {
   const monthAgo = new Date(now)
   monthAgo.setDate(monthAgo.getDate() - 30)
 
-  const [
-    { count: todayCount },
-    { count: weekCount },
-    { count: monthCount },
-    { data: recent },
-  ] = await Promise.all([
-    supabaseAdmin.from('pageviews').select('*', { count: 'exact', head: true }).gte('ts', today.toISOString()),
-    supabaseAdmin.from('pageviews').select('*', { count: 'exact', head: true }).gte('ts', weekAgo.toISOString()),
-    supabaseAdmin.from('pageviews').select('*', { count: 'exact', head: true }).gte('ts', monthAgo.toISOString()),
-    supabaseAdmin.from('pageviews').select('*').order('ts', { ascending: false }).limit(100),
+  const [todayCount, weekCount, monthCount, recentPage] = await Promise.all([
+    db.count('pageviews', today),
+    db.count('pageviews', weekAgo),
+    db.count('pageviews', monthAgo),
+    db.list('pageviews', { limit: 100 }),
   ])
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const recent = recentPage.rows as any[]
 
   const pageCounts: Record<string, number> = {}
   const deviceCounts: Record<string, number> = {}

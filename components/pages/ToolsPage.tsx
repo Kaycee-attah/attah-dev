@@ -92,19 +92,19 @@ function parseSpecificity(selector: string): SpecificityResult {
       tokens.push({ token: m, type: 'attribute', contribution: [0, 1, 0] })
     }
 
-    // Pseudo-elements (::before etc) — count as element
+    // Pseudo-elements (::before etc): count as element
     const pseudoElementMatches = part.match(/::[\w-]+/g) || []
     for (const m of pseudoElementMatches) {
       elements++
       tokens.push({ token: m, type: 'pseudo-element', contribution: [0, 0, 1] })
     }
 
-    // Pseudo-classes (:hover, :nth-child etc) — count as class
+    // Pseudo-classes (:hover, :nth-child etc): count as class
     // Remove pseudo-elements first to avoid double matching
     const strippedPseudo = part.replace(/::[\w-]+/g, '')
     const pseudoClassMatches = strippedPseudo.match(/:[\w-]+(\([^)]*\))?/g) || []
     for (const m of pseudoClassMatches) {
-      // :not, :is, :has, :where are special — :where contributes 0
+      // :not, :is, :has, :where are special: :where contributes 0
       if (m.startsWith(':where')) {
         tokens.push({ token: m, type: 'pseudo-class', contribution: [0, 0, 0] })
       } else if (m.startsWith(':not') || m.startsWith(':is') || m.startsWith(':has')) {
@@ -116,7 +116,7 @@ function parseSpecificity(selector: string): SpecificityResult {
       }
     }
 
-    // Elements (tag names) — strip everything else first
+    // Elements (tag names): strip everything else first
     const stripped = part
       .replace(/#[a-zA-Z_-][a-zA-Z0-9_-]*/g, '')
       .replace(/\.[a-zA-Z_-][a-zA-Z0-9_-]*/g, '')
@@ -488,7 +488,7 @@ const generatedHook = generateHook(
       <div ref={toolsRef} style={{ padding: '40px 0 80px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
 
         {/* ══════════════════════════════════════════════════════ */}
-        {/* TOOL 1 — WCAG                                         */}
+        {/* TOOL 1: WCAG                                         */}
         {/* ══════════════════════════════════════════════════════ */}
         <div className="tool-section" style={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={toolHeaderStyle}>
@@ -537,7 +537,7 @@ const generatedHook = generateHook(
               <div>
                 <div style={{ background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }}>
                   <div style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--text-primary)', lineHeight: 1, marginBottom: '4px' }}>
-                    {ratioFixed ?? '—'}
+                    {ratioFixed ?? '–'}
                     <span style={{ fontSize: '18px', color: 'var(--amber)', marginLeft: '2px' }}>{ratioFixed ? ':1' : ''}</span>
                   </div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', marginBottom: '12px' }}>Contrast ratio</div>
@@ -575,7 +575,7 @@ const generatedHook = generateHook(
         </div>
 
         {/* ══════════════════════════════════════════════════════ */}
-        {/* TOOL 2 — CSS SPECIFICITY                              */}
+        {/* TOOL 2: CSS SPECIFICITY                              */}
         {/* ══════════════════════════════════════════════════════ */}
         <div className="tool-section" style={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
           <div style={toolHeaderStyle}>
@@ -681,7 +681,7 @@ const generatedHook = generateHook(
                 </div>
                 <div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.06em', textTransform: 'uppercase' as const, marginBottom: '8px' }}>
-                    Results — sorted by specificity
+                    Results: sorted by specificity
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '280px', overflowY: 'auto' }}>
                     {[...multiResults]
@@ -709,7 +709,7 @@ const generatedHook = generateHook(
         </div>
 
         {/* ══════════════════════════════════════════════════════ */}
-        {/* TOOL 3 — TANSTACK QUERY HOOK GENERATOR                */}
+        {/* TOOL 3: TANSTACK QUERY HOOK GENERATOR                */}
         {/* ══════════════════════════════════════════════════════ */}
         <div className="tool-section" style={{ background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '12px', overflow: 'hidden' }}>
         <div style={toolHeaderStyle}>
@@ -726,7 +726,7 @@ const generatedHook = generateHook(
         <div style={{ padding: '24px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }} className="tanstack-grid">
 
-            {/* LEFT — INPUTS */}
+            {/* LEFT: INPUTS */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
 
                 {/* ENDPOINT */}
@@ -762,7 +762,7 @@ const generatedHook = generateHook(
                 {/* QUERY PARAMS */}
                 <div>
                 <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase' as const, marginBottom: '5px' }}>
-                    Query params <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>— one per line as name: type</span>
+                    Query params <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>(one per line as name: type)</span>
                 </label>
                 <textarea
                     value={queryParams}
@@ -776,7 +776,7 @@ const generatedHook = generateHook(
                 {/* RESPONSE JSON */}
                 <div>
                 <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase' as const, marginBottom: '5px' }}>
-                    Response JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>— paste from Swagger</span>
+                    Response JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>(paste from Swagger)</span>
                 </label>
                 <textarea
                     value={responseJson}
@@ -790,18 +790,18 @@ const generatedHook = generateHook(
                     style={{ width: '100%', padding: '8px 10px', background: 'var(--bg-elevated)', border: `0.5px solid ${responseJson && !generatedInterface ? 'rgba(239,68,68,0.4)' : 'var(--border)'}`, borderRadius: '7px', fontSize: '11px', color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', outline: 'none', resize: 'none', lineHeight: 1.7 }}
                 />
                 {responseJson && !generatedInterface && (
-                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: '#f87171', marginTop: '4px' }}>Invalid JSON — check syntax</p>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: '#f87171', marginTop: '4px' }}>Invalid JSON: check syntax</p>
                 )}
                 {generatedInterface && (
                     <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: '#4ade80', marginTop: '4px' }}>✓ Interface generated from JSON</p>
                 )}
                 </div>
 
-                {/* REQUEST BODY — only for POST/PUT/PATCH */}
+                {/* REQUEST BODY: only for POST/PUT/PATCH */}
                 {['POST', 'PUT', 'PATCH'].includes(method) && (
                 <div>
                     <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase' as const, marginBottom: '5px' }}>
-                    Request body JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>— paste from Swagger</span>
+                    Request body JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none' as const, letterSpacing: 0 }}>(paste from Swagger)</span>
                     </label>
                     <textarea
                     value={requestBodyJson}
@@ -828,7 +828,7 @@ const generatedHook = generateHook(
                 </div>
             </div>
 
-            {/* RIGHT — OUTPUT */}
+            {/* RIGHT: OUTPUT */}
             <div style={{ background: '#0d0f14', border: '0.5px solid var(--border)', borderRadius: '8px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 14px', borderBottom: '0.5px solid rgba(255,255,255,0.06)', background: '#080a0e' }}>
                 <div style={{ display: 'flex', gap: '5px' }}>

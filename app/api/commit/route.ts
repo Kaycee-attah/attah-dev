@@ -14,7 +14,8 @@ CONVENTIONAL COMMIT FORMAT:
 
 RULES:
 - type must be one of: feat, fix, refactor, chore, docs, style, test, perf, ci, build, revert
-- scope is optional but recommended — it's the area of the codebase affected (e.g. auth, dropdown, api, navbar)
+- scope is optional but recommended: it's the area of the codebase affected (e.g. auth, dropdown, api, navbar)
+- never use em dashes (the long dash); use a colon or comma instead
 - subject must be lowercase, no period at the end, max 72 characters
 - subject must be in imperative mood ("add feature" not "added feature" or "adds feature")
 - body is optional but should be included when the change needs explanation
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
 
     if (!input || input.trim().length < 10) {
       return NextResponse.json(
-        { error: 'Please provide more detail — at least 10 characters.' },
+        { error: 'Please provide more detail: at least 10 characters.' },
         { status: 400 }
       )
     }
@@ -86,7 +87,7 @@ export async function POST(req: NextRequest) {
 Mode: ${mode === 'diff' ? 'Git diff' : 'Plain English description'}
 ${typeOverride !== 'auto' ? `Force type: ${typeOverride}` : ''}
 ${scopeOverride ? `Force scope: ${scopeOverride}` : ''}
-${!includeBody ? 'Generate subject line only — no body.' : 'Include body with bullet points.'}
+${!includeBody ? 'Generate subject line only: no body.' : 'Include body with bullet points.'}
 
 Input:
 ${truncatedInput}

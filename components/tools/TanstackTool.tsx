@@ -243,14 +243,14 @@ export default function TanstackTool() {
 
           <div>
             <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '5px' }}>
-              Query params <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>— name: type per line</span>
+              Query params <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>(name: type per line)</span>
             </label>
             <textarea value={queryParams} onChange={(e) => setQueryParams(e.target.value)} rows={3} placeholder={'status: string\nlimit: number'} style={{ width: '100%', padding: '8px 10px', background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '7px', fontSize: '11px', color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', outline: 'none', resize: 'none', lineHeight: 1.7 }} />
           </div>
 
           <div>
             <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '5px' }}>
-              Response JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>— paste from Swagger</span>
+              Response JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>(paste from Swagger)</span>
             </label>
             <textarea
               value={responseJson}
@@ -269,7 +269,7 @@ export default function TanstackTool() {
           {['POST', 'PUT', 'PATCH'].includes(method) && (
             <div>
               <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '5px' }}>
-                Request body JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>— paste from Swagger</span>
+                Request body JSON <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>(paste from Swagger)</span>
               </label>
               <textarea value={requestBodyJson} onChange={(e) => setRequestBodyJson(e.target.value)} rows={3} placeholder={'{\n  "name": "string"\n}'} style={{ width: '100%', padding: '8px 10px', background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '7px', fontSize: '11px', color: 'var(--text-primary)', fontFamily: 'var(--font-mono)', outline: 'none', resize: 'none', lineHeight: 1.7 }} />
             </div>
@@ -289,7 +289,7 @@ export default function TanstackTool() {
           </div>
         </div>
 
-        {/* RIGHT — OUTPUT */}
+        {/* RIGHT: OUTPUT */}
         <div style={{ background: '#0d0f14', border: '0.5px solid var(--border)', borderRadius: '8px', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 14px', borderBottom: '0.5px solid rgba(255,255,255,0.06)', background: '#080a0e' }}>
             <div style={{ display: 'flex', gap: '5px' }}>

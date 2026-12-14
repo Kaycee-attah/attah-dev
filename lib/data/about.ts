@@ -20,7 +20,7 @@ export const storyBeats = [
     iconBg: 'rgba(168, 85, 247, 0.1)',
     iconColor: '#c084fc',
     title: 'Hardware → Web',
-    text: 'Started with microcontrollers and embedded systems, ended up shipping 3D interfaces and fintech dashboards. That hardware foundation is still how I think about performance.',
+    text: 'Started with microcontrollers and embedded systems, ended up shipping web platforms, native Android apps and offline-first SaaS. That hardware foundation is still how I think about performance.',
   },
   {
     id: 'builder',
@@ -28,7 +28,7 @@ export const storyBeats = [
     iconBg: 'rgba(251, 113, 133, 0.1)',
     iconColor: '#fb7185',
     title: 'Built before anyone paid me to',
-    text: "Created interactive study tools used by 300+ classmates across 6 courses at Redeemer's University — because I saw a gap and filled it.",
+    text: "Created interactive study tools used by 300+ classmates across 6 courses at Redeemer's University, because I saw a gap and filled it.",
   },
   {
     id: 'a11y',
@@ -36,25 +36,25 @@ export const storyBeats = [
     iconBg: 'rgba(245, 158, 11, 0.1)',
     iconColor: '#f59e0b',
     title: 'Accessibility is not optional',
-    text: 'WCAG AA, keyboard navigation, semantic HTML — built in from the start, not added at the end. Every project I ship is verified.',
+    text: 'WCAG AA, keyboard navigation, semantic HTML: built in from the start, not added at the end. Every project I ship is verified.',
   },
 ]
 
 export const numbers = [
   {
-    num: '13',
+    num: '30',
     unit: '+',
     label: 'Projects shipped',
-    sub: 'Across frontend, backend, IoT',
+    sub: 'Web, backend, Android, IoT',
   },
   {
-    num: '1',
-    unit: 'yr+',
+    num: '9',
+    unit: 'mo+',
     label: 'Production exp.',
     sub: 'Oneflare Technologies',
   },
   {
-    num: '4.79',
+    num: '4.81',
     unit: '/5',
     label: 'First Class CGPA',
     sub: "Dean's List every year",
@@ -75,13 +75,13 @@ export const currentStatus = [
   },
   {
     key: 'Building',
-    value: 'attah.dev',
-    detail: 'this portfolio',
+    value: 'Amad Amillions',
+    detail: 'tutoring platform, web + Android',
   },
   {
     key: 'Learning',
-    value: 'Go',
-    detail: 'high-performance backends',
+    value: 'Kotlin',
+    detail: 'native Android',
   },
   {
     key: 'Open to',
@@ -93,7 +93,7 @@ export const currentStatus = [
 export const interestTags = [
   { label: 'Frontend Engineering', active: true  },
   { label: 'Full-stack',           active: true  },
-  { label: 'Flutter',              active: false },
+  { label: 'Android (Kotlin)',     active: false },
   { label: 'Remote-first',         active: false },
   { label: 'Open Source',          active: false },
 ]
@@ -103,12 +103,12 @@ export const fullAboutData = {
   title: 'The full',
   titleEm: 'story.',
   intro:
-    'Computer Engineering student by training, frontend developer by obsession. Here\'s how I got from microcontrollers to production-grade web applications.',
+    'Computer Engineer by training, full-stack developer by obsession. Here\'s how I got from microcontrollers to production web platforms and native Android apps.',
   photoPath: '/images/kelechi.jpeg',
-  photoAlt: 'Attah Kelechi — Frontend Engineer',
+  photoAlt: 'Attah Kelechi, Full-Stack Developer',
   name: 'Attah Kelechi',
   role: 'Frontend Engineer',
-  location: 'Osun, Nigeria',
+  location: 'Lagos, Nigeria',
 }
 
 export const storyChapters = [
@@ -117,7 +117,7 @@ export const storyChapters = [
     chapter: '01',
     title: 'It started with hardware',
     body:
-      'I started Computer Engineering at Redeemer\'s University in 2021 expecting to build circuits and program microcontrollers. And I did — SIWES at ROLOF Institute had me building automated irrigation systems, obstacle avoidance devices, and sound-controlled automation in C++ and Python. That foundation of thinking at the hardware level — understanding memory, performance, and how software touches physical systems — is something I carry into every frontend decision I make today.',
+      'I started Computer Engineering at Redeemer\'s University in 2021 expecting to build circuits and program microcontrollers. And I did. SIWES at ROLOF Institute had me building automated irrigation systems, obstacle avoidance devices, and sound-controlled automation in C++ and Python. That foundation of thinking at the hardware level (understanding memory, performance, and how software touches physical systems) is something I carry into every frontend decision I make today.',
     highlight: 'C++ and Python',
   },
   {
@@ -125,7 +125,7 @@ export const storyChapters = [
     chapter: '02',
     title: 'I saw a gap and filled it',
     body:
-      'In my second year I noticed something — my classmates were struggling with course material that had no interactive resources. I built CPE Study Hub: React-powered study tools covering 6 courses, deployed on Firebase, used by 300+ students. Nobody asked me to. I just saw a problem and built the solution. That\'s still how I approach every project.',
+      'In my second year I noticed something: my classmates were struggling with course material that had no interactive resources. I built CPE Study Hub: React-powered study tools covering 6 courses, deployed on Firebase, used by 300+ students. Nobody asked me to. I just saw a problem and built the solution. That\'s still how I approach every project.',
     highlight: '300+ students',
   },
   {
@@ -141,7 +141,7 @@ export const storyChapters = [
     chapter: '04',
     title: 'Backend because I had to',
     body:
-      'The HNG Backend internship pushed me to build a production REST API from scratch. The NLP parser — mapping plain English queries to parameterised SQL with no libraries — came out of a zero-budget constraint on Railway free tier. Sometimes the best engineering decisions come from having no choice but to be creative.',
+      'The HNG Backend internship pushed me to build a production REST API from scratch. The NLP parser (mapping plain English queries to parameterised SQL with no libraries) came out of a zero-budget constraint on Railway free tier. Sometimes the best engineering decisions come from having no choice but to be creative.',
     highlight: 'no libraries',
   },
   {
@@ -149,8 +149,8 @@ export const storyChapters = [
     chapter: '05',
     title: 'Right now',
     body:
-      'Final year at Redeemer\'s University, First Class standing, 4.79 CGPA. Working full-time at Oneflare, running two HNG internships simultaneously, and building this portfolio. Looking for a full-time role or NYSC PPA where I can keep shipping things that matter.',
-    highlight: '4.79 CGPA',
+      'Graduated from Redeemer\'s University in October 2026 with First Class Honours (4.81 CGPA). I work full-time at Oneflare, where I made our hotel SaaS work offline, and I built and run Amad Amillions, a live tutoring platform on web and Android. In between I build native Android apps in Kotlin for everyday problems. Looking for a full-time role or NYSC PPA where I can keep shipping things that matter.',
+    highlight: '4.81 CGPA',
   },
 ]
 
@@ -165,7 +165,7 @@ export const aboutValues = [
     id: 'accessibility',
     icon: '♿',
     title: 'Accessibility is not optional',
-    body: 'WCAG AA, keyboard navigation, semantic HTML — baked in from the start. Verified, not assumed.',
+    body: 'WCAG AA, keyboard navigation, semantic HTML: baked in from the start. Verified, not assumed.',
   },
   {
     id: 'performance',
@@ -176,10 +176,10 @@ export const aboutValues = [
 ]
 
 export const aboutPageStats = [
-  { num: '13',   unit: '+',   label: 'Projects'    },
-  { num: '4.79', unit: '/5',  label: 'CGPA'        },
+  { num: '30',   unit: '+',   label: 'Projects'    },
+  { num: '4.81', unit: '/5',  label: 'CGPA'        },
   { num: '300',  unit: '+',   label: 'Students'    },
-  { num: '1',    unit: 'yr+', label: 'Prod. exp.'  },
+  { num: '9',    unit: 'mo+', label: 'Prod. exp.'  },
 ]
 
 export const coreStack = [
@@ -188,8 +188,8 @@ export const coreStack = [
   { label: 'TypeScript',  active: true  },
   { label: 'Supabase',    active: true  },
   { label: 'Tailwind',    active: true  },
-  { label: 'Groq AI',     active: true  },
-  { label: 'Vue 3',       active: false },
+  { label: 'Convex',      active: true  },
+  { label: 'Kotlin',      active: false },
   { label: 'Node.js',     active: false },
   { label: 'PostgreSQL',  active: false },
   { label: 'Three.js',    active: false },
@@ -199,7 +199,7 @@ export const coreStack = [
 
 export const about_page_currentStatus = [
   'Frontend Engineer · Oneflare Technologies',
-  'Building attah.dev — portfolio + tools',
-  "Final year · Redeemer's University, CPE",
+  'Building attah.dev: portfolio + tools',
+  "B.Eng Computer Engineering · First Class, 2026",
   'Open to full-time · NYSC PPA · Freelance',
 ]

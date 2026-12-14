@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Admin — attah.dev',
+    default: 'Admin | attah.dev',
     template: '%s | Admin',
   },
   robots: 'noindex, nofollow',

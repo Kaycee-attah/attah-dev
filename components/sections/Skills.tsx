@@ -65,7 +65,7 @@ export default function Skills() {
               border: '0.5px solid var(--border)',
               borderRadius: '12px',
               overflow: 'hidden',
-              // First group spans 2 columns — featured
+              // First group spans 2 columns: featured
               gridColumn: groupIndex === 0 ? 'span 2' : 'span 1',
             }}
           >

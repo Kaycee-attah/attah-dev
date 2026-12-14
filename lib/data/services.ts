@@ -8,7 +8,7 @@ export const servicesData = {
   title: 'Work with',
   titleEm: 'me.',
   description:
-    'Production-grade frontend work from someone already shipping in production. No juniors. No agencies. Just me — accountable, fast, and direct.',
+    'Production-grade frontend work from someone already shipping in production. No juniors. No agencies. Just me: accountable, fast, and direct.',
 }
 
 export const availabilityItems = [
@@ -20,11 +20,13 @@ export const availabilityItems = [
 
 export const betaSlots = {
   total: 3,
-  taken: 0, // Update this as slots fill up
+  taken: 0,
   discountedPrice: '₦5,000',
+  discountedPriceUSD: '$15',
   standardPrice: '₦25,000',
+  standardPriceUSD: '$80',
   description:
-    "I'm opening 3 beta review slots at ₦5,000 (vs ₦25,000 standard). You get a full code review and written report. I get a case study I can publish — with your permission. First come, first served. No catch.",
+    "I'm opening 3 beta review slots at ₦5,000 (vs ₦25,000 standard). You get a full code review and written report. I get a case study I can publish: with your permission. First come, first served. No catch.",
 }
 
 export const services = [
@@ -35,12 +37,13 @@ export const services = [
     name: 'Frontend code review',
     sub: '48hr turnaround · Written report',
     price: '₦25,000',
+    priceUSD: '$80',
     priceUnit: '/ review',
     featured: true,
     description:
       'I review your React or Next.js codebase and deliver a written report covering performance, accessibility, architecture, and quick wins.',
     features: [
-      'Performance — bundle size, lazy loading, render patterns',
+      'Performance: bundle size, lazy loading, render patterns',
       'WCAG AA accessibility check across all components',
       'Component architecture and data-fetching patterns',
       'Prioritised fixes with code examples',
@@ -55,6 +58,7 @@ export const services = [
     name: 'Freelance development',
     sub: 'Project-based · React / Next.js',
     price: '₦80,000',
+    priceUSD: 'from $300',
     priceUnit: '/ project',
     featured: false,
     description:
@@ -75,6 +79,7 @@ export const services = [
     name: 'NYSC PPA / Full-time',
     sub: 'Available Oct 2026 · Remote-first',
     price: 'Let\'s talk',
+    priceUSD: 'Let\'s talk',
     priceUnit: '',
     featured: false,
     description:
@@ -93,12 +98,12 @@ export const howItWorks = [
   {
     step: '01',
     title: 'You book',
-    desc: 'Choose your booking method — Calendly, WhatsApp, or the contact form. Tell me what you want reviewed.',
+    desc: 'Choose your booking method: Calendly, WhatsApp, or the contact form. Tell me what you want reviewed.',
   },
   {
     step: '02',
     title: 'You share',
-    desc: "Share your GitHub repo or a ZIP. A quick brief helps — what's the context, what are you worried about?",
+    desc: "Share your GitHub repo or a ZIP. A quick brief helps: what's the context, what are you worried about?",
   },
   {
     step: '03',

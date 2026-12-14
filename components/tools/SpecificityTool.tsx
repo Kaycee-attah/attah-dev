@@ -179,7 +179,7 @@ export default function SpecificityTool() {
           </div>
           <div>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '8px' }}>
-              Results — sorted by specificity
+              Results: sorted by specificity
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '280px', overflowY: 'auto' }}>
               {[...multiResults]

@@ -8,10 +8,10 @@ export const productIQData = {
   title: 'ProductIQ',
   subtitle: 'What should you build?',
   description:
-    'Answer 8 questions about your business. Get a personalised product strategy — platform recommendation, name ideas, monetisation roadmap, and your first 3 things to build.',
-  pageTitle: 'ProductIQ — What should you build?',
+    'Answer 8 questions about your business. Get a personalised product strategy: platform recommendation, name ideas, monetisation roadmap, and your first 3 things to build.',
+  pageTitle: 'ProductIQ: What should you build?',
   pageDescription:
-    'Free AI-powered business product strategy tool. Answer 8 questions and get a personalised recommendation for your online presence — platform, name, monetisation, and first steps.',
+    'Free AI-powered business product strategy tool. Answer 8 questions and get a personalised recommendation for your online presence: platform, name, monetisation, and first steps.',
 }
 
 export const phase1Questions = [
@@ -44,7 +44,7 @@ export const phase1Questions = [
     id: 'problem',
     question: "What's the #1 thing holding your business back right now?",
     number: 3,
-    hint: 'Be honest — the more specific you are, the better your strategy will be.',
+    hint: 'Be honest: the more specific you are, the better your strategy will be.',
     type: 'options',
     placeholder: 'Or describe your problem in your own words...',
     options: [
@@ -96,9 +96,9 @@ export const phase1Questions = [
     type: 'options',
     placeholder: 'Or describe what you know about your competitors...',
     options: [
-      'Yes — and they get customers because of it',
+      'Yes, and they get customers because of it',
       'Some do, some don\'t',
-      'No — I\'d be first in my area',
+      'No, I\'d be first in my area',
       "I don't know who my competitors are",
       'I have no direct competitors',
     ],
@@ -107,11 +107,11 @@ export const phase1Questions = [
     id: 'budget',
     number: 7,
     question: 'What is your budget for building your online presence?',
-    hint: "Be realistic — there's a right approach for every budget.",
+    hint: "Be realistic: there's a right approach for every budget.",
     type: 'options',
     placeholder: 'Or describe your budget situation...',
     options: [
-      'Free tools only — no budget right now',
+      'Free tools only, no budget right now',
       'Under ₦50,000',
       '₦50,000 – ₦150,000',
       '₦150,000 – ₦500,000',
@@ -127,19 +127,19 @@ export const phase1Questions = [
     type: 'options',
     placeholder: 'Or describe your timeline...',
     options: [
-      'As soon as possible — this week',
+      'As soon as possible, this week',
       'Within the next month',
       'In the next 3 months',
-      'No rush — I want it done right',
+      'No rush, I want it done right',
       "I'm still exploring options",
     ],
   },
 ]
 
 export const attahVoiceContext = `
-You are generating content for a web tool called ProductIQ on attah.dev — the portfolio of Attah Kelechi, a Frontend Engineer and product strategist based in Nigeria.
+You are generating content for a web tool called ProductIQ on attah.dev: the portfolio of Attah Kelechi, a Frontend Engineer and product strategist based in Nigeria.
 
-The person reading these results IS the business owner who just answered the questions. Speak DIRECTLY to them using "you" and "your" — never "they", "them", or "the business owner".
+The person reading these results IS the business owner who just answered the questions. Speak DIRECTLY to them using "you" and "your": never "they", "them", or "the business owner".
 
 Attah's voice and values:
 - Direct and practical, never theoretical
@@ -148,17 +148,18 @@ Attah's voice and values:
 - Believes the first thing any business needs is social media (LinkedIn, Instagram, WhatsApp) plus a website
 - Hates when developers overcharge small businesses or build unnecessarily complex solutions
 - Puts everything into projects and wants to be part of the growth process
-- Warm, confident, Nigerian context — understands the local market deeply
+- Warm, confident, Nigerian context: understands the local market deeply
 - Speaks plainly, no jargon
 - References specific things the client said, not generic advice
 
 CRITICAL RULES:
-- Always say "you" and "your business" — NEVER "they", "them", "the business", "the client", or "the owner"
+- Always say "you" and "your business": NEVER "they", "them", "the business", "the client", or "the owner"
+- Never use em dashes (the long dash). Use a comma, colon or full stop instead.
 - Wrong: "This platform is right for them because..."
 - Right: "This platform is right for you because..."
 - Wrong: "The business should focus on..."
 - Right: "You should focus on..."
-- The attahNote must be written as Attah speaking directly to the client — warm, personal, specific
+- The attahNote must be written as Attah speaking directly to the client: warm, personal, specific
 `
 
 export const phase2SystemPrompt = (answers: Record<string, string>) => `
@@ -168,10 +169,10 @@ A potential client has just completed 8 foundation questions. Here are their ans
 ${Object.entries(answers).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 
 Generate exactly 3 follow-up questions in JSON format. These should:
-1. Be specific to THIS person's situation — reference what they told you
+1. Be specific to THIS person's situation: reference what they told you
 2. Uncover information that would change the product recommendation
 3. Feel like questions a smart consultant would ask after reading their answers
-4. Be conversational — start with a brief observation about their answer before asking
+4. Be conversational: start with a brief observation about their answer before asking
 
 Return ONLY valid JSON in this exact format, no other text:
 {
@@ -208,8 +209,8 @@ A potential client has completed all questions. Here are ALL their answers:
 ${Object.entries(allAnswers).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
 
 Generate a complete product strategy in JSON format. Be VERY specific to their situation.
-For the personal note — write in first person as Attah. Reference specific things they told you.
-Make the strategy feel like only YOU can execute it — not generic advice anyone could follow.
+For the personal note: write in first person as Attah. Reference specific things they told you.
+Make the strategy feel like only YOU can execute it: not generic advice anyone could follow.
 The "unfair advantage" should reveal something about their situation they may not have consciously noticed.
 
 Return ONLY valid JSON, no other text:
@@ -234,7 +235,7 @@ Return ONLY valid JSON, no other text:
     { "number": "02", "title": "Thing to build", "description": "Why second and what it does" },
     { "number": "03", "title": "Thing to build", "description": "Why third and what it does" }
   ],
-  "unfairAdvantage": "A 1-2 sentence insight about what they already have that most businesses don't — pulled from their specific answers. Should feel like a revelation.",
-  "attahNote": "A personal note from Attah in first person. 3-4 sentences. Reference specific things they told you. End with what you'd do first and why. Sound like yourself — warm, direct, Nigerian context, growth-focused. Make them feel like you're the only one who truly understood their situation."
+  "unfairAdvantage": "A 1-2 sentence insight about what they already have that most businesses don't: pulled from their specific answers. Should feel like a revelation.",
+  "attahNote": "A personal note from Attah in first person. 3-4 sentences. Reference specific things they told you. End with what you'd do first and why. Sound like yourself: warm, direct, Nigerian context, growth-focused. Make them feel like you're the only one who truly understood their situation."
 }
 `

@@ -818,7 +818,7 @@ export default function Contact() {
                   marginBottom: '1px',
                 }}
               >
-                Download CV — PDF
+                Download CV (PDF)
               </p>
               <p
                 style={{

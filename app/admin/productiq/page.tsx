@@ -324,7 +324,7 @@ export default function ProductIQAdmin() {
               color: 'var(--text-primary)',
             }}
           >
-            ProductIQ — leads & analytics
+            ProductIQ: leads & analytics
           </div>
           <button
             onClick={fetchData}
@@ -361,37 +361,37 @@ export default function ProductIQAdmin() {
             {[
               {
                 label: 'Page views',
-                value: analytics?.events.page_view ?? '—',
+                value: analytics?.events.page_view ?? '–',
                 sub: 'Total visits',
                 subColor: 'var(--text-ghost)',
               },
               {
                 label: 'Started Phase 1',
-                value: analytics?.events.phase1_start ?? '—',
+                value: analytics?.events.phase1_start ?? '–',
                 sub: analytics
                   ? `${Math.round((analytics.events.phase1_start / Math.max(analytics.events.page_view, 1)) * 100)}% of visitors`
-                  : '—',
+                  : '–',
                 subColor: 'var(--text-ghost)',
               },
               {
                 label: 'Reached gate',
-                value: analytics?.events.gate_reached ?? '—',
+                value: analytics?.events.gate_reached ?? '–',
                 sub: analytics
                   ? `${Math.round((analytics.events.gate_reached / Math.max(analytics.events.phase1_start, 1)) * 100)}% of starters`
-                  : '—',
+                  : '–',
                 subColor: '#f59e0b',
               },
               {
                 label: 'Leads captured',
-                value: analytics?.totalLeads ?? '—',
+                value: analytics?.totalLeads ?? '–',
                 sub: analytics
                   ? `${Math.round((analytics.events.gate_submitted / Math.max(analytics.events.gate_reached, 1)) * 100)}% gate conversion`
-                  : '—',
+                  : '–',
                 subColor: '#4ade80',
               },
               {
                 label: "Today's leads",
-                value: analytics?.today ?? '—',
+                value: analytics?.today ?? '–',
                 sub: analytics?.today === 1 ? '1 new today' : `${analytics?.today || 0} new today`,
                 subColor: (analytics?.today || 0) > 0 ? '#4ade80' : 'var(--text-ghost)',
               },
@@ -477,11 +477,11 @@ export default function ProductIQAdmin() {
                   marginBottom: '14px',
                 }}
               >
-                Where people drop off — gate conversion rate:{' '}
+                Where people drop off: gate conversion rate:{' '}
                 <span style={{ color: analytics && analytics.events.gate_submitted / Math.max(analytics.events.gate_reached, 1) > 0.4 ? '#4ade80' : '#f59e0b' }}>
                   {analytics
                     ? `${Math.round((analytics.events.gate_submitted / Math.max(analytics.events.gate_reached, 1)) * 100)}%`
-                    : '—'}
+                    : '–'}
                 </span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
@@ -705,14 +705,14 @@ export default function ProductIQAdmin() {
                     label: 'Total revenue',
                     value: analytics.totalRevenue > 0
                       ? `₦${analytics.totalRevenue.toLocaleString()}`
-                      : '—',
+                      : '–',
                     color: '#4ade80',
                   },
                   {
                     label: 'Avg completion',
                     value: analytics.avgCompletionTime > 0
                       ? `${Math.round(analytics.avgCompletionTime / 60)}m`
-                      : '—',
+                      : '–',
                     color: 'var(--text-secondary)',
                   },
                 ].map((item) => (
@@ -773,7 +773,7 @@ export default function ProductIQAdmin() {
                   marginBottom: '14px',
                 }}
               >
-                How many people answered each question — shows where you lose them
+                How many people answered each question: shows where you lose them
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {phase1Questions.map((q, i) => {
@@ -1006,7 +1006,7 @@ export default function ProductIQAdmin() {
                               whiteSpace: 'nowrap',
                             }}
                           >
-                            {lead.phase1_answers?.business || '—'}
+                            {lead.phase1_answers?.business || '–'}
                           </td>
                           <td
                             style={{
@@ -1017,7 +1017,7 @@ export default function ProductIQAdmin() {
                               whiteSpace: 'nowrap',
                             }}
                           >
-                            {lead.results?.businessName?.recommended || '—'}
+                            {lead.results?.businessName?.recommended || '–'}
                           </td>
                           <td
                             style={{

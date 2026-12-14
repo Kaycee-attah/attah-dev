@@ -33,7 +33,7 @@ export default function Experience() {
         }
       )
 
-      // Each Q&A pair — question slides from right, answer from left
+      // Each Q&A pair: question slides from right, answer from left
       gsap.utils.toArray<HTMLElement>('.exp-pair').forEach((pair) => {
         const question = pair.querySelector('.exp-question')
         const answer = pair.querySelector('.exp-answer')
@@ -184,7 +184,7 @@ export default function Experience() {
             style={{ marginBottom: '24px' }}
           >
 
-            {/* ── QUESTION — right aligned ──────────────── */}
+            {/* ── QUESTION: right aligned ──────────────── */}
             <div
               className="exp-question"
               style={{
@@ -228,7 +228,7 @@ export default function Experience() {
               </div>
             </div>
 
-            {/* ── ANSWER — left aligned ─────────────────── */}
+            {/* ── ANSWER: left aligned ─────────────────── */}
             <div
               className="exp-answer"
               style={{

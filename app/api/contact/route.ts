@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { SITE_URL, SITE_HOST } from '@/lib/site'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
       from: process.env.RESEND_FROM_EMAIL!,
       to: process.env.RESEND_TO_EMAIL!,
       replyTo: email,
-      subject: `[attah.dev] ${subject || 'New message'} — from ${name}`,
+      subject: `[attah.dev] ${subject || 'New message'} from ${name}`,
       html: `
         <div style="font-family:monospace;max-width:560px;margin:0 auto;padding:32px;background:#0d0f14;color:#e5e7eb;border-radius:8px;">
           <div style="margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #1f2230;">
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
             </tr>` : ''}
             <tr>
               <td style="padding:8px 0;font-size:11px;color:#4b5280;width:100px;text-transform:uppercase;letter-spacing:0.06em;">Subject</td>
-              <td style="padding:8px 0;font-size:13px;color:#f9fafb;">${subject || '—'}</td>
+              <td style="padding:8px 0;font-size:13px;color:#f9fafb;">${subject || '–'}</td>
             </tr>
           </table>
 
@@ -76,7 +77,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: email,
-      subject: `Got your message, ${name.split(' ')[0]} — Attah Kelechi`,
+      subject: `Got your message, ${name.split(' ')[0]} | Attah Kelechi`,
       html: `
         <div style="font-family:monospace;max-width:560px;margin:0 auto;padding:32px;background:#0d0f14;color:#e5e7eb;border-radius:8px;">
           <div style="margin-bottom:24px;">
@@ -97,14 +98,14 @@ export async function POST(req: NextRequest) {
             While you wait, feel free to check out my projects or tools:
           </p>
           <div style="display:flex;gap:8px;">
-            <a href="https://attah.dev/projects" style="font-size:11px;color:#f59e0b;text-decoration:none;">Projects →</a>
+            <a href="${SITE_URL}/projects" style="font-size:11px;color:#f59e0b;text-decoration:none;">Projects →</a>
             &nbsp;&nbsp;
-            <a href="https://attah.dev/tools" style="font-size:11px;color:#f59e0b;text-decoration:none;">Free tools →</a>
+            <a href="${SITE_URL}/tools" style="font-size:11px;color:#f59e0b;text-decoration:none;">Free tools →</a>
           </div>
 
           <div style="margin-top:32px;padding-top:16px;border-top:1px solid #1f2230;">
             <p style="font-size:11px;color:#2d3148;margin:0;">
-              attah.dev · Osun, Nigeria
+              attah.dev · Lagos, Nigeria
             </p>
           </div>
         </div>

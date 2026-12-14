@@ -45,7 +45,7 @@ export default function Footer() {
         className="footer-grid"
       >
 
-        {/* COLUMN 1 — Brand */}
+        {/* COLUMN 1: Brand */}
         <div>
           <Link
             href="/"
@@ -70,12 +70,12 @@ export default function Footer() {
               margin: 0,
             }}
           >
-            Frontend Developer building production-grade web applications.
-            Based in Osun, Nigeria.
+            Full-stack developer building production web platforms and Android apps.
+            Based in Lagos, Nigeria.
           </p>
         </div>
 
-        {/* COLUMN 2 — Navigation */}
+        {/* COLUMN 2: Navigation */}
         <div>
           <p
             style={{
@@ -117,7 +117,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* COLUMN 3 — Free tools */}
+        {/* COLUMN 3: Free tools */}
         <div>
           <p
             style={{
@@ -159,7 +159,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* COLUMN 4 — Connect */}
+        {/* COLUMN 4: Connect */}
         <div>
           <p
             style={{

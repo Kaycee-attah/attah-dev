@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { SITE_URL, SITE_HOST } from '@/lib/site'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: process.env.RESEND_TO_EMAIL!,
-      subject: `[attah.dev] New newsletter subscriber — ${email}`,
+      subject: `[attah.dev] New newsletter subscriber: ${email}`,
       html: `
         <div style="font-family:monospace;max-width:560px;margin:0 auto;padding:32px;background:#0d0f14;color:#e5e7eb;border-radius:8px;">
           <h1 style="font-size:18px;font-weight:700;color:#f9fafb;margin:0 0 16px;">
@@ -46,7 +47,7 @@ export async function POST(req: NextRequest) {
     await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: email,
-      subject: "You're subscribed — Attah Kelechi's blog",
+      subject: "You're subscribed to Attah Kelechi's blog",
       html: `
         <div style="font-family:monospace;max-width:560px;margin:0 auto;padding:32px;background:#0d0f14;color:#e5e7eb;border-radius:8px;">
           <div style="margin-bottom:24px;">
@@ -54,7 +55,7 @@ export async function POST(req: NextRequest) {
               You're in.
             </h1>
             <p style="font-size:13px;color:#6b7280;line-height:1.7;margin:0;">
-              Thanks for subscribing. I'll email you when I publish a new post — no spam, one email per post, unsubscribe any time.
+              Thanks for subscribing. I'll email you when I publish a new post. No spam, one email per post, unsubscribe any time.
             </p>
           </div>
 
@@ -67,13 +68,13 @@ export async function POST(req: NextRequest) {
           <p style="font-size:12px;color:#6b7280;margin:0 0 16px;">
             While you wait, the free tools are live:
           </p>
-          <a href="https://attah.dev/tools" style="font-size:11px;color:#f59e0b;text-decoration:none;">
+          <a href="${SITE_URL}/tools" style="font-size:11px;color:#f59e0b;text-decoration:none;">
             WCAG checker + NLP demo →
           </a>
 
           <div style="margin-top:32px;padding-top:16px;border-top:1px solid #1f2230;">
             <p style="font-size:11px;color:#2d3148;margin:0;">
-              attah.dev · Osun, Nigeria · You subscribed at attah.dev/blog
+              attah.dev · Lagos, Nigeria · You subscribed at ${SITE_HOST}/blog
             </p>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
+import { SITE_URL } from '@/lib/site'
 import {
   phase1Questions,
   phase2SystemPrompt,
@@ -194,7 +195,7 @@ export default function BusinessBuilder() {
     )
 
     if (currentQ === 0) {
-        // First question answered — phase1 started
+        // First question answered: phase1 started
         trackEvent('phase1_start', sessionId)
     }
 
@@ -276,7 +277,7 @@ export default function BusinessBuilder() {
       ])
       setCurrentFollowUp(currentFollowUp + 1)
     } else {
-      // All follow-ups done — generate results
+      // All follow-ups done: generate results
       setIsTyping(true)
       await new Promise((r) => setTimeout(r, 800))
       setIsTyping(false)
@@ -376,9 +377,9 @@ export default function BusinessBuilder() {
         </Link>
         {phase !== 'intro' && phase !== 'results' && (
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-whisper)' }}>
-            {phase === 'phase1' ? `Phase 1 of 3 — Foundation · Q${currentQ + 1} of 8` :
+            {phase === 'phase1' ? `Phase 1 of 3: Foundation · Q${currentQ + 1} of 8` :
              phase === 'transition' ? 'Analysing your answers...' :
-             phase === 'phase2' ? `Phase 2 of 3 — Deep dive · Q${currentFollowUp + 1} of ${followUps.length}` :
+             phase === 'phase2' ? `Phase 2 of 3: Deep dive · Q${currentFollowUp + 1} of ${followUps.length}` :
              'Generating your strategy...'}
           </span>
         )}
@@ -439,15 +440,15 @@ export default function BusinessBuilder() {
             What should you build?
           </h2>
           <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--text-dim)', marginBottom: '28px' }}>
-            Answer 8 questions about your business. Get a personalised product strategy — platform recommendation, business name ideas, monetisation roadmap, and your first 3 things to build. Powered by AI, reviewed through the lens of someone who builds these things in production.
+            Answer 8 questions about your business. Get a personalised product strategy: platform recommendation, business name ideas, monetisation roadmap, and your first 3 things to build. Powered by AI, reviewed through the lens of someone who builds these things in production.
           </p>
 
           {/* HOW IT WORKS */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '32px' }}>
             {[
-              { phase: '01', label: 'Foundation', desc: '8 questions about your business — fast, structured', color: 'var(--amber)' },
+              { phase: '01', label: 'Foundation', desc: '8 questions about your business: fast, structured', color: 'var(--amber)' },
               { phase: '02', label: 'Deep dive', desc: 'AI-generated follow-up questions specific to your situation', color: '#60a5fa' },
-              { phase: '03', label: 'Your strategy', desc: 'A complete product brief — view only, personalised to you', color: '#4ade80' },
+              { phase: '03', label: 'Your strategy', desc: 'A complete product brief: view only, personalised to you', color: '#4ade80' },
             ].map((step) => (
               <div key={step.phase} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 16px', background: 'var(--bg-surface)', border: '0.5px solid var(--border)', borderRadius: '8px' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: step.color, fontWeight: 700, flexShrink: 0 }}>{step.phase}</span>
@@ -463,7 +464,7 @@ export default function BusinessBuilder() {
             onClick={() => setPhase('phase1')}
             style={{ padding: '14px 32px', background: 'var(--amber)', color: 'var(--bg-base)', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: 700, cursor: 'pointer', fontFamily: 'var(--font-sans)' }}
           >
-            Start — it takes 5 minutes →
+            Start (it takes 5 minutes) →
           </button>
         </div>
       )}
@@ -639,7 +640,7 @@ export default function BusinessBuilder() {
             Good. Now let me go deeper.
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.7, marginBottom: '20px' }}>
-            Based on what you've told me, I have a few more specific questions. These are different — they're based on your actual situation, not a generic template.
+            Based on what you've told me, I have a few more specific questions. These are different: they're based on your actual situation, not a generic template.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', textAlign: 'left' }}>
             {Object.entries(answers).slice(0, 4).map(([key, val]) => (
@@ -661,7 +662,7 @@ export default function BusinessBuilder() {
 
         <>
             {showGate ? (
-                /* ── GATE — collect contact details ── */
+                /* ── GATE: collect contact details ── */
             <div style={{ padding: '52px 0 80px', maxWidth: '480px', margin: '0 auto' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '10px' }}>
                 <span style={{ width: '32px', height: '1px', background: 'var(--amber)', display: 'inline-block' }} />
@@ -703,7 +704,7 @@ export default function BusinessBuilder() {
 
                 <div>
                     <label style={{ display: 'block', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: '6px' }}>
-                    WhatsApp / Phone <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>— optional</span>
+                    WhatsApp / Phone <span style={{ color: 'var(--text-whisper)', textTransform: 'none', letterSpacing: 0 }}>(optional)</span>
                     </label>
                     <input
                     type="tel"
@@ -738,7 +739,7 @@ export default function BusinessBuilder() {
                 </button>
 
                 <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-whisper)', textAlign: 'center', lineHeight: 1.5 }}>
-                    By continuing you agree that Attah Kelechi may contact you about your product strategy. No spam — ever.
+                    By continuing you agree that Attah Kelechi may contact you about your product strategy. No spam, ever.
                 </p>
                 </div>
             </div>
@@ -932,7 +933,7 @@ export default function BusinessBuilder() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }} className="results-grid">
 
-            {/* BUSINESS NAME — FULL WIDTH */}
+            {/* BUSINESS NAME: FULL WIDTH */}
             <div style={{ ...cardStyle, gridColumn: 'span 2' }}>
               <div style={{ padding: '12px 16px', borderBottom: '0.5px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Business name recommendations</span>
@@ -1068,7 +1069,7 @@ export default function BusinessBuilder() {
                   marginBottom: '4px',
                 }}
               >
-                Attah Kelechi — Frontend Engineer
+                Attah Kelechi · Full-Stack Developer
               </div>
               <p
                 style={{
@@ -1151,13 +1152,13 @@ export default function BusinessBuilder() {
           {/* ── CTA ──────────────────────────────────────────────── */}
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href={`https://calendly.com/attahkelechi97/free-20-min-product-strategy-call?redirect_uri=${encodeURIComponent('https://attah-dev.vercel.app/tools/business-builder')}`}
+              href={`https://calendly.com/attahkelechi97/free-20-min-product-strategy-call?redirect_uri=${encodeURIComponent(`${SITE_URL}/tools/business-builder`)}`}
               onClick={() => {
                 trackEvent('calendly_click', sessionId)
-                fetch('/api/admin/leads', {
-                  method: 'PATCH',
+                fetch('/api/productiq', {
+                  method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ id: leadId, calendly_clicked: true }),
+                  body: JSON.stringify({ action: 'calendly_click', leadId }),
                 })
               }}
               target="_blank"

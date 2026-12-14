@@ -1,20 +1,22 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { db } from '@/lib/db'
+import { SITE_HOST } from '@/lib/site'
 
 interface Props {
   params: Promise<{ slug: string }>
 }
 
+export const dynamic = 'force-dynamic'
+
+// Reads the database directly (calling our own /api over HTTP broke whenever
+// the site's public address changed or was unreachable).
 async function getPost(slug: string) {
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://attah-dev.vercel.app'
-    const res = await fetch(`${baseUrl}/api/blog/${slug}`, {
-      cache: 'no-store',
-    })
-    if (!res.ok) return null
-    const data = await res.json()
-    return data.post || null
+    const { rows } = await db.list('blog_posts', { eq: { slug, status: 'published' }, limit: 1 })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (rows[0] as any) || null
   } catch {
     return null
   }
@@ -41,7 +43,7 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound()
 
   return (
-    <div style={{ maxWidth: '720px', margin: '0 auto', padding: '0 24px 80px' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px 80px' }}>
 
       {/* BACK */}
       <div style={{ padding: '24px 0', borderBottom: '0.5px solid var(--border)', marginBottom: '40px' }}>
@@ -96,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
       <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '0.5px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <p style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '2px' }}>Attah Kelechi</p>
-          <p style={{ fontSize: '12px', color: 'var(--text-ghost)' }}>Frontend Engineer · attah-dev.vercel.app</p>
+          <p style={{ fontSize: '12px', color: 'var(--text-ghost)' }}>Full-Stack Developer · {SITE_HOST}</p>
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
           <Link href="/contact" style={{ padding: '9px 18px', background: 'var(--amber)', color: 'var(--bg-base)', borderRadius: '7px', fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}>

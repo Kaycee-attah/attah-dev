@@ -62,7 +62,7 @@ export default function About() {
         </Link>
       </div>
 
-      {/* ── MAIN LAYOUT — two columns ────────────────────────── */}
+      {/* ── MAIN LAYOUT: two columns ────────────────────────── */}
       <div
         style={{
           display: 'grid',
@@ -73,7 +73,7 @@ export default function About() {
         className="about-grid"
       >
 
-        {/* ── LEFT — statement + story beats ───────────────── */}
+        {/* ── LEFT: statement + story beats ───────────────── */}
         <div>
 
           {/* STATEMENT */}
@@ -191,7 +191,7 @@ export default function About() {
         </div>
         {/* ── END LEFT ─────────────────────────────────────── */}
 
-        {/* ── RIGHT — numbers + status + tags ──────────────── */}
+        {/* ── RIGHT: numbers + status + tags ──────────────── */}
         <div
           style={{
             display: 'flex',

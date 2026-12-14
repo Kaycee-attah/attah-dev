@@ -98,7 +98,7 @@ export default function WCAGTool() {
         <div>
           <div style={{ background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '10px', padding: '16px', marginBottom: '12px' }}>
             <div style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--text-primary)', lineHeight: 1, marginBottom: '4px' }}>
-              {ratioFixed ?? '—'}
+              {ratioFixed ?? '–'}
               <span style={{ fontSize: '18px', color: 'var(--amber)', marginLeft: '2px' }}>
                 {ratioFixed ? ':1' : ''}
               </span>

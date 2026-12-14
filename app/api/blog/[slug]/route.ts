@@ -1,22 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabaseAdmin } from '@/lib/supabase'
+import { db } from '@/lib/db'
 
 export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params
-
-  const { data, error } = await supabaseAdmin
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .limit(1)
-
-  if (error || !data || data.length === 0) {
+  try {
+    const { rows } = await db.list('blog_posts', { eq: { slug, status: 'published' }, limit: 1 })
+    if (!rows.length) return NextResponse.json({ error: 'Post not found' }, { status: 404 })
+    return NextResponse.json({ post: rows[0] })
+  } catch {
     return NextResponse.json({ error: 'Post not found' }, { status: 404 })
   }
-
-  return NextResponse.json({ post: data[0] })
 }

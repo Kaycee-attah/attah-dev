@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useFadeUp } from '@/lib/useGSAP'
-import { featuredProjects } from '@/lib/data/projects'
+import { featuredProjects, allProjects } from '@/lib/data/projects'
 
 // ─── TAB TYPES ────────────────────────────────────────────────
 type TabId = 'overview' | 'code' | 'challenges' | 'outcome'
@@ -86,7 +86,7 @@ export default function Projects() {
             transition: 'color var(--transition), border-color var(--transition)',
           }}
         >
-          View all 13 projects →
+          View all {allProjects.length} projects →
         </Link>
       </div>
 
@@ -102,7 +102,7 @@ export default function Projects() {
         className="projects-panel"
       >
 
-        {/* ── LEFT — project list ──────────────────────────── */}
+        {/* ── LEFT: project list ──────────────────────────── */}
         <div
           style={{
             background: 'var(--bg-surface)',
@@ -200,7 +200,7 @@ export default function Projects() {
         </div>
         {/* ── END LEFT ─────────────────────────────────────── */}
 
-        {/* ── RIGHT — tabs + content ───────────────────────── */}
+        {/* ── RIGHT: tabs + content ───────────────────────── */}
         <div
           style={{
             display: 'flex',

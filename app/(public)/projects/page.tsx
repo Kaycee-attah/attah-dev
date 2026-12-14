@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useStaggerAnimation } from '@/lib/useGSAP'
+import { allProjects, projectFilters } from '@/lib/data/projects'
 
 interface Project {
   id: string
@@ -22,14 +23,28 @@ interface Project {
   metrics: Array<{ value: string; label: string }>
 }
 
-const PROJECT_FILTERS = ['All', 'Frontend', 'Full-stack', 'Backend', 'IoT']
-const FILTER_LABELS: Record<string, string> = {
-  All: 'All',
-  Frontend: 'Frontend',
-  'Full-stack': 'Full-stack',
-  Backend: 'Backend',
-  IoT: 'IoT',
-}
+const PROJECT_FILTERS = projectFilters
+const FILTER_LABELS: Record<string, string> = Object.fromEntries(projectFilters.map((f) => [f, f]))
+
+// The list in lib/data/projects.ts, in the database's shape. Used when the
+// database is unreachable or empty, so the page never shows zero projects.
+const FALLBACK_PROJECTS: Project[] = allProjects.map((p, i) => ({
+  id: p.id,
+  title: p.name,
+  tagline: p.type,
+  description: p.description,
+  stack: p.stack,
+  live_url: p.liveUrl,
+  github_url: p.githubUrl,
+  case_study_url: 'caseStudyUrl' in p && p.caseStudyUrl ? p.caseStudyUrl : null,
+  status: 'live',
+  featured: p.featured,
+  sort_order: i,
+  category: p.category,
+  number: p.number,
+  type: p.type,
+  metrics: p.metrics,
+}))
 
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState('All')
@@ -40,9 +55,11 @@ export default function ProjectsPage() {
     fetch('/api/admin/projects')
       .then((r) => r.json())
       .then((data) => {
-        setProjects(data.projects || [])
-        setLoading(false)
+        const rows: Project[] = data.projects || []
+        setProjects(rows.length ? rows : FALLBACK_PROJECTS)
       })
+      .catch(() => setProjects(FALLBACK_PROJECTS))
+      .finally(() => setLoading(false))
   }, [])
 
   const filtered = activeFilter === 'All'
@@ -70,7 +87,7 @@ export default function ProjectsPage() {
           <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--text-muted)' }}>shipped.</em>
         </h1>
         <p style={{ fontSize: '15px', lineHeight: 1.75, color: 'var(--text-dim)', maxWidth: '520px' }}>
-          Production projects across frontend, backend, and everything in between. From 3D furniture configurators to demographic intelligence APIs.
+          Production projects across web, backend and native Android. From a live tutoring platform and an offline-first hotel SaaS to 3D configurators and realtime APIs.
         </p>
       </div>
 

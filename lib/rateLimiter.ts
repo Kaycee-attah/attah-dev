@@ -1,6 +1,6 @@
 // ─── RATE LIMITER ─────────────────────────────────────────────
 // In-memory rate limiter using a Map.
-// Resets on server restart — designed to prevent burst abuse,
+// Resets on server restart: designed to prevent burst abuse,
 // not track limits across days.
 //
 // Usage:
@@ -44,18 +44,18 @@ export function rateLimit(
 
   const entry = store.get(key)
 
-  // No entry or window expired — start fresh
+  // No entry or window expired: start fresh
   if (!entry || entry.resetAt < now) {
     store.set(key, { count: 1, resetAt: now + windowMs })
     return { allowed: true, remaining: limit - 1, resetAt: now + windowMs }
   }
 
-  // Within window — check count
+  // Within window: check count
   if (entry.count >= limit) {
     return { allowed: false, remaining: 0, resetAt: entry.resetAt }
   }
 
-  // Within window and under limit — increment
+  // Within window and under limit: increment
   entry.count++
   store.set(key, entry)
 
@@ -70,10 +70,30 @@ export function rateLimit(
  * Get the client IP from a Next.js request.
  * Handles Vercel's x-forwarded-for header.
  */
+/** True when the request came through our Cloudflare relay (relay/), which passes the real visitor details. */
+function fromRelay(h: Headers) {
+  const secret = process.env.RELAY_SECRET
+  return !!secret && h.get('x-relay-key') === secret
+}
+
 export function getClientIp(req: Request): string {
-  const forwarded = (req.headers as Headers).get('x-forwarded-for')
+  const h = req.headers as Headers
+  if (fromRelay(h) && h.get('x-relay-client-ip')) return h.get('x-relay-client-ip')!
+  const forwarded = h.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()
   return 'unknown'
+}
+
+/** Visitor country and city, from the relay when used, otherwise from Vercel. */
+export function getClientPlace(req: Request): { country: string | null; city: string | null } {
+  const h = req.headers as Headers
+  if (fromRelay(h)) {
+    return {
+      country: h.get('x-relay-country') || null,
+      city: h.get('x-relay-city') ? decodeURIComponent(h.get('x-relay-city')!) : null,
+    }
+  }
+  return { country: h.get('x-vercel-ip-country') || null, city: h.get('x-vercel-ip-city') || null }
 }
 
 // ─── RATE LIMIT CONFIGS ───────────────────────────────────────

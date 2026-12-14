@@ -7,7 +7,7 @@ export const contactData = {
   title: "Let's build something",
   titleEm: 'together.',
   description:
-    'Whether you\'re hiring, have a project in mind, or just want to connect — I\'d love to hear from you. I\'m currently open to full-time roles, NYSC PPA placements, and select freelance work.',
+    'Whether you\'re hiring, have a project in mind, or just want to connect: I\'d love to hear from you. I\'m currently open to full-time roles, NYSC PPA placements, and select freelance work.',
   cvPath: '/cv/attah-kelechi-cv.pdf',
 }
 

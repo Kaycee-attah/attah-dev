@@ -3,9 +3,9 @@ import Link from 'next/link'
 import CommitGenerator from '@/components/tools/CommitGenerator'
 
 export const metadata: Metadata = {
-  title: 'Git Commit Generator — Free Tool',
+  title: 'Git Commit Generator: Free Tool',
   description:
-    'Free AI-powered git commit message generator. Paste your diff or describe what you changed — get a properly formatted conventional commit message instantly.',
+    'Free AI-powered git commit message generator. Paste your diff or describe what you changed: get a properly formatted conventional commit message instantly.',
 }
 
 export default function CommitGeneratorPage() {
@@ -30,7 +30,7 @@ export default function CommitGeneratorPage() {
           <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--text-muted)' }}>generator.</em>
         </h1>
         <p style={{ fontSize: '14px', lineHeight: 1.75, color: 'var(--text-dim)', maxWidth: '520px', marginBottom: '16px' }}>
-          Describe what you changed or paste your git diff. Get a properly formatted conventional commit message — editable before you copy. Built after writing hundreds of commits across production projects.
+          Describe what you changed or paste your git diff. Get a properly formatted conventional commit message: editable before you copy. Built after writing hundreds of commits across production projects.
         </p>
 
         {/* VSCODE EXTENSION BADGE */}

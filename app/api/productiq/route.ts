@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabaseAdmin } from '@/lib/supabase'
+import { db, dbError } from '@/lib/db'
 import { rateLimit, getClientIp, RATE_LIMITS } from '@/lib/rateLimiter'
 import { phase1Questions } from '@/lib/data/business-builder'
 
@@ -16,10 +16,19 @@ export async function POST(req: NextRequest) {
       phase1Answers,
       phase2Answers,
       results,
+      leadId,
     } = await req.json()
 
+    // ── CALENDLY CLICK (public: can only set this one flag) ──────
+    if (action === 'calendly_click') {
+      if (typeof leadId === 'string' && leadId) {
+        await db.update('productiq_leads', leadId, { calendly_clicked: true }).catch((err) => dbError(err))
+      }
+      return NextResponse.json({ success: true }, { status: 200 })
+    }
+
     // ── RATE LIMITING ────────────────────────────────────────────
-    if (action !== 'track' && action !== 'save_lead') {
+    if (action !== 'track' && action !== 'save_lead' && action !== 'calendly_click') {
       const ip = getClientIp(req)
       const { allowed, resetAt } = rateLimit(
         ip,
@@ -49,20 +58,20 @@ export async function POST(req: NextRequest) {
     // ── TRACK ANALYTICS EVENT ────────────────────────────────────
     if (action === 'track') {
       const metadata = phase1Answers || {}
-      await supabaseAdmin.from('productiq_analytics').insert({
+      await db.insert('productiq_analytics', {
         event: userMessage,
         session_id: sessionId,
         metadata,
         device: (metadata as Record<string, string>).device || 'unknown',
-      })
+      }).catch((err) => dbError(err))
       return NextResponse.json({ success: true }, { status: 200 })
     }
 
     // ── SAVE LEAD ────────────────────────────────────────────────
     if (action === 'save_lead') {
-      const { data, error } = await supabaseAdmin
-        .from('productiq_leads')
-        .insert({
+      let data
+      try {
+        data = await db.insert('productiq_leads', {
           name,
           email,
           phone: phone || null,
@@ -71,12 +80,8 @@ export async function POST(req: NextRequest) {
           results: results || {},
           status: 'new',
         })
-        .select()
-        .single()
-
-      if (error) {
-        console.error('Supabase insert error:', error)
-        return NextResponse.json({ error: error.message }, { status: 500 })
+      } catch (err) {
+        return NextResponse.json({ error: dbError(err) }, { status: 500 })
       }
 
       await notifyAttah({ name, email, phone, phase1Answers, phase2Answers, results })
@@ -140,7 +145,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const clean = text.replace(/```json|```/g, '').trim()
+    // Strip any em dashes the model still writes (site style: none).
+    const clean = text.replace(/```json|```/g, '').replace(/\s*\u2014\s*/g, ', ').trim()
     return NextResponse.json({ text: clean }, { status: 200 })
 
   } catch (error) {
@@ -213,7 +219,7 @@ async function notifyAttah({
       from: process.env.RESEND_FROM_EMAIL!,
       to: process.env.RESEND_TO_EMAIL!,
       replyTo: email,
-      subject: `[ProductIQ] New lead — ${name} · ${res.businessName?.recommended || 'Strategy ready'}`,
+      subject: `[ProductIQ] New lead: ${name} · ${res.businessName?.recommended || 'Strategy ready'}`,
       html: `
         <div style="font-family:monospace;max-width:600px;margin:0 auto;padding:32px;background:#0d0f14;color:#e5e7eb;border-radius:8px;">
           <h1 style="font-size:20px;font-weight:700;color:#f9fafb;margin:0 0 4px;">New ProductIQ Lead</h1>
@@ -239,8 +245,8 @@ async function notifyAttah({
 
           <div style="background:#080a0e;border:1px solid rgba(245,158,11,0.2);border-radius:8px;padding:16px;margin-bottom:20px;">
             <p style="font-size:11px;color:#f59e0b;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px;">Generated strategy</p>
-            <p style="font-size:13px;font-weight:700;color:#f9fafb;margin:0 0 4px;">Recommended name: ${res.businessName?.recommended || '—'}</p>
-            <p style="font-size:12px;color:#9ca3af;margin:0 0 12px;">Platform: ${res.platform?.recommendation || '—'}</p>
+            <p style="font-size:13px;font-weight:700;color:#f9fafb;margin:0 0 4px;">Recommended name: ${res.businessName?.recommended || '–'}</p>
+            <p style="font-size:12px;color:#9ca3af;margin:0 0 12px;">Platform: ${res.platform?.recommendation || '–'}</p>
             <p style="font-size:12px;color:#6b7280;font-style:italic;line-height:1.6;">${res.attahNote || ''}</p>
           </div>
 

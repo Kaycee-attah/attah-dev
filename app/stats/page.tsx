@@ -77,7 +77,7 @@ export default function StatsPage() {
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '40px 24px 80px', minHeight: '100vh' }}>
       <div style={{ marginBottom: '32px' }}>
         <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em', marginBottom: '4px' }}>
-          attah.dev — analytics
+          attah.dev analytics
         </h1>
         <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-ghost)' }}>
           Privacy-first · No cookies · Your data only
@@ -166,9 +166,9 @@ export default function StatsPage() {
               {stats.recent.map((row: any) => (
                 <tr key={row.id} style={{ borderBottom: '0.5px solid var(--border)' }}>
                   <td style={{ padding: '8px 10px', color: 'var(--text-secondary)', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.pathname}</td>
-                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)' }}>{row.country || '—'}</td>
-                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)', textTransform: 'capitalize' }}>{row.device || '—'}</td>
-                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)' }}>{row.browser || '—'}</td>
+                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)' }}>{row.country || '–'}</td>
+                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)', textTransform: 'capitalize' }}>{row.device || '–'}</td>
+                  <td style={{ padding: '8px 10px', color: 'var(--text-dim)' }}>{row.browser || '–'}</td>
                   <td style={{ padding: '8px 10px', fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-ghost)', whiteSpace: 'nowrap' }}>
                     {new Date(row.ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </td>

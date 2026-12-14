@@ -9,6 +9,7 @@ import {
   bookingStats,
   bookingOptions,
   betaSlots,
+  services as staticServices,
 } from '@/lib/data/services'
 
 interface DbService {
@@ -32,6 +33,30 @@ interface DbService {
   sort_order: number
 }
 
+type Currency = 'NGN' | 'USD'
+
+// lib/data/services.ts in the database's shape, used if the database is unreachable.
+const FALLBACK_SERVICES: DbService[] = staticServices.map((s, i) => ({
+  id: s.id,
+  service_id: s.id,
+  name: s.name,
+  description: s.description,
+  icon: s.icon,
+  icon_bg: s.iconBg,
+  sub: s.sub,
+  price: s.price,
+  price_unit: s.priceUnit || null,
+  slots_total: betaSlots.total,
+  slots_remaining: betaSlots.total - betaSlots.taken,
+  status: 'open',
+  features: s.features,
+  cta: s.cta,
+  cta_style: s.ctaStyle,
+  featured: s.featured,
+  visible: true,
+  sort_order: i,
+}))
+
 export default function ServicesPage() {
   const heroRef = useFadeUp({ y: 32, duration: 0.7 })
   const cardsRef = useStaggerAnimation(
@@ -48,19 +73,19 @@ export default function ServicesPage() {
   )
 
   const [dbServices, setDbServices] = useState<DbService[]>([])
+  const [currency, setCurrency] = useState<Currency>('NGN')
 
   useEffect(() => {
     fetch('/api/admin/services')
       .then(r => r.json())
-      .then(data => setDbServices(data.services || []))
+      .then(data => setDbServices(data.services?.length ? data.services : FALLBACK_SERVICES))
+      .catch(() => setDbServices(FALLBACK_SERVICES))
   }, [])
 
-  // Only show visible services, sorted by sort_order
   const visibleServices = dbServices
     .filter(s => s.visible !== false)
     .sort((a, b) => a.sort_order - b.sort_order)
 
-  // Beta slot info — driven by code-review service from DB
   const codeReviewService = dbServices.find(s => s.service_id === 'code-review')
   const totalSlots = codeReviewService?.slots_total ?? betaSlots.total
   const remainingSlots = codeReviewService?.slots_remaining ?? (betaSlots.total - betaSlots.taken)
@@ -69,6 +94,28 @@ export default function ServicesPage() {
     num: i + 1,
     taken: i >= remainingSlots,
   }))
+
+  // Get USD price for a service by matching service_id
+  const getUSDPrice = (serviceId: string) => {
+    const match = staticServices.find(s => s.id === serviceId)
+    return match?.priceUSD || null
+  }
+
+  const displayPrice = (svc: DbService) => {
+    if (currency === 'USD') {
+      const usdPrice = getUSDPrice(svc.service_id)
+      return usdPrice || svc.price
+    }
+    return svc.price
+  }
+
+  const betaDiscountDisplay = currency === 'USD'
+    ? betaSlots.discountedPriceUSD
+    : betaSlots.discountedPrice
+
+  const betaStandardDisplay = currency === 'USD'
+    ? betaSlots.standardPriceUSD
+    : betaSlots.standardPrice
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px' }}>
@@ -123,6 +170,39 @@ export default function ServicesPage() {
 
       <div style={{ padding: '48px 0 80px' }}>
 
+        {/* ── CURRENCY TOGGLE ───────────────────────────────────── */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginBottom: '24px', gap: '10px' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-ghost)' }}>
+            Currency:
+          </span>
+          <div style={{ display: 'flex', background: 'var(--bg-elevated)', border: '0.5px solid var(--border)', borderRadius: '8px', overflow: 'hidden' }}>
+            {(['NGN', 'USD'] as Currency[]).map((cur) => (
+              <button
+                key={cur}
+                onClick={() => setCurrency(cur)}
+                style={{
+                  padding: '7px 18px',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '12px',
+                  fontWeight: currency === cur ? 700 : 400,
+                  background: currency === cur ? 'var(--amber)' : 'transparent',
+                  color: currency === cur ? 'var(--bg-base)' : 'var(--text-ghost)',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {cur === 'NGN' ? '₦ NGN' : '$ USD'}
+              </button>
+            ))}
+          </div>
+          {currency === 'USD' && (
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-whisper)' }}>
+              Pay via Wise or Payoneer
+            </span>
+          )}
+        </div>
+
         {/* ── BETA BANNER ──────────────────────────────────────── */}
         {openSlots > 0 && (
           <div
@@ -143,14 +223,14 @@ export default function ServicesPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--amber)', display: 'inline-block', animation: 'pulse-dot 2s infinite' }} />
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--amber)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                  Beta slots — {openSlots} of {totalSlots} available
+                  Beta slots: {openSlots} of {totalSlots} available
                 </span>
               </div>
               <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em', marginBottom: '6px' }}>
                 First clients get a discounted rate
               </h2>
               <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.65, maxWidth: '520px' }}>
-                {betaSlots.description}
+                {`I'm opening 3 beta review slots at ${betaDiscountDisplay} (vs ${betaStandardDisplay} standard). You get a full code review and written report. I get a case study I can publish: with your permission. First come, first served. No catch.`}
               </p>
             </div>
 
@@ -219,14 +299,24 @@ export default function ServicesPage() {
 
               {/* MID */}
               <div style={{ padding: '16px 20px', flex: 1, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ fontSize: svc.price_unit ? '24px' : '18px', fontWeight: 800, letterSpacing: '-0.02em', color: svc.price_unit ? 'var(--text-primary)' : 'var(--text-muted)', lineHeight: 1, marginBottom: '2px' }}>
-                  {svc.price}
-                  {svc.price_unit && (
-                    <span style={{ fontSize: '13px', color: 'var(--text-ghost)', fontWeight: 400 }}>
-                      {' '}{svc.price_unit}
-                    </span>
-                  )}
+                {/* PRICE */}
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginBottom: '2px' }}>
+                  <div style={{ fontSize: svc.price_unit ? '24px' : '18px', fontWeight: 800, letterSpacing: '-0.02em', color: svc.price_unit ? 'var(--text-primary)' : 'var(--text-muted)', lineHeight: 1, transition: 'all 0.2s ease' }}>
+                    {displayPrice(svc)}
+                    {svc.price_unit && (
+                      <span style={{ fontSize: '13px', color: 'var(--text-ghost)', fontWeight: 400 }}>
+                        {' '}{svc.price_unit}
+                      </span>
+                    )}
+                  </div>
                 </div>
+
+                {/* CURRENCY NOTE */}
+                {currency === 'USD' && svc.service_id !== 'fulltime' && (
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-whisper)', marginBottom: '8px' }}>
+                    Pay via Wise · Payoneer · Grey
+                  </div>
+                )}
 
                 {svc.featured && openSlots > 0 && (
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--amber)', marginBottom: '10px' }}>
@@ -234,7 +324,7 @@ export default function ServicesPage() {
                   </div>
                 )}
 
-                <p style={{ fontSize: '12px', color: 'var(--text-dim)', lineHeight: 1.65, marginBottom: '12px', marginTop: svc.featured && openSlots > 0 ? '0' : '10px', flex: 1 }}>
+                <p style={{ fontSize: '12px', color: 'var(--text-dim)', lineHeight: 1.65, marginBottom: '12px', marginTop: '10px', flex: 1 }}>
                   {svc.description}
                 </p>
 
@@ -270,7 +360,6 @@ export default function ServicesPage() {
                     background: svc.cta_style === 'primary' ? 'var(--amber)' : 'transparent',
                     color: svc.cta_style === 'primary' ? 'var(--bg-base)' : 'var(--text-secondary)',
                     border: svc.cta_style === 'primary' ? 'none' : '0.5px solid var(--border)',
-                    transition: 'opacity var(--transition)',
                   }}
                 >
                   {svc.cta}
@@ -325,7 +414,7 @@ export default function ServicesPage() {
               Ready to get started?
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-dim)', lineHeight: 1.65, maxWidth: '440px', marginBottom: '16px' }}>
-              Pick how you want to reach me. All three options go to the same place — me, reading your message personally.
+              Pick how you want to reach me. All three options go to the same place: me, reading your message personally.
             </p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {bookingOptions.map((option) => (
@@ -344,7 +433,6 @@ export default function ServicesPage() {
                     background: option.style === 'primary' ? 'var(--amber)' : 'transparent',
                     color: option.style === 'primary' ? 'var(--bg-base)' : option.style === 'whatsapp' ? '#25d366' : 'var(--text-secondary)',
                     border: option.style === 'primary' ? 'none' : option.style === 'whatsapp' ? '0.5px solid rgba(37,211,102,0.2)' : '0.5px solid var(--border)',
-                    transition: 'opacity var(--transition)',
                   }}
                 >
                   {option.label}

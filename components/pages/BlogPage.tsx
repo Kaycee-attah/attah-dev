@@ -102,7 +102,7 @@ export default function BlogPage() {
             <em style={{ fontStyle: 'italic', fontWeight: 300, color: 'var(--text-muted)' }}>loud.</em>
           </h1>
           <p style={{ fontSize: '14px', lineHeight: 1.75, color: 'var(--text-dim)', maxWidth: '480px' }}>
-            Writing about things I actually built — the problems, the decisions, the lessons. No tutorials that already exist.
+            Writing about things I actually built: the problems, the decisions, the lessons. No tutorials that already exist.
           </p>
         </div>
         <div style={{ textAlign: 'right', flexShrink: 0 }}>

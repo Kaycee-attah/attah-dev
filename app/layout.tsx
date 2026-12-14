@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import AnalyticsTracker from '@/components/analytics/AnalyticsTracker'
 
@@ -18,18 +19,20 @@ const dmMono = DM_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Attah Kelechi — Frontend Developer',
+    default: 'Attah Kelechi | Full-Stack Developer',
     template: '%s | Attah Kelechi',
   },
   description:
-    "Frontend Developer building production-grade web applications and APIs. Computer Engineering finalist at Redeemer's University. First Class, 4.79 GPA.",
+    "Full-stack developer building production web platforms, APIs and Android apps with React, Next.js, TypeScript, Node.js and Kotlin. First Class Computer Engineering graduate, Redeemer's University.",
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
     apple: '/favicon.svg',
   },
   keywords: [
+    'Full-Stack Developer',
     'Frontend Developer',
+    'Android Developer',
     'React Developer Nigeria',
     'Next.js Developer',
     'TypeScript',
@@ -39,27 +42,27 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Attah Kelechi' }],
   creator: 'Attah Kelechi',
-  metadataBase: new URL('https://attah-dev.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://attah-dev.vercel.app',
+    url: SITE_URL,
     siteName: 'Attah Kelechi',
-    title: 'Attah Kelechi — Frontend Developer',
-    description: 'Frontend Developer building production-grade web applications. Based in Nigeria.',
+    title: 'Attah Kelechi | Full-Stack Developer',
+    description: 'Full-stack developer building production web platforms, APIs and Android apps. Based in Nigeria.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Attah Kelechi — Frontend Developer',
+        alt: 'Attah Kelechi | Full-Stack Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Attah Kelechi — Frontend Developer',
-    description: 'Frontend Developer building production-grade web applications. Based in Nigeria.',
+    title: 'Attah Kelechi | Full-Stack Developer',
+    description: 'Full-stack developer building production web platforms, APIs and Android apps. Based in Nigeria.',
     images: ['/og-image.png'],
   },
 }
