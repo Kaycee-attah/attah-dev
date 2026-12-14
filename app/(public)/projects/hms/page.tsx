@@ -3,9 +3,9 @@ import CaseStudyPage from '@/components/pages/CaseStudyPage'
 import { hmsCaseStudy } from '@/lib/data/casestudies'
 
 export const metadata: Metadata = {
-  title: 'Oneflare HMS: Hotel Management System',
+  title: 'Oneflare Chekka: Hotel Operations Platform',
   description:
-    'Case study: Building a full hotel management system at Oneflare Technologies. 11 report pages, 30+ TanStack Query hooks, 9 operational modules.',
+    'Case study: building Chekka, the hotel operations platform at Oneflare Technologies. Works offline, permissions down to single buttons, its own payments wallet and 21 report pages.',
 }
 
 export default function HMSPage() {

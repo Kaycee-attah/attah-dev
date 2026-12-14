@@ -644,19 +644,25 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
   >
     {study.screenshots.map((shot) => (
       shot.path && (
-        <div
+        <a
           key={shot.id}
+          href={shot.path}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open full size"
           style={{
+            display: 'block',
             border: '0.5px solid var(--border)',
             borderRadius: '8px',
             overflow: 'hidden',
             background: 'var(--bg-surface)',
+            textDecoration: 'none',
           }}
         >
           <div
             style={{
               width: '100%',
-              height: '200px',
+              aspectRatio: '16 / 9',
               overflow: 'hidden',
               position: 'relative',
             }}
@@ -664,6 +670,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
             <img
               src={shot.path}
               alt={shot.caption}
+              loading="lazy"
               style={{
                 width: '100%',
                 height: '100%',
@@ -689,7 +696,7 @@ export default function CaseStudyPage({ study }: { study: CaseStudy }) {
               {shot.caption}
             </p>
           </div>
-        </div>
+        </a>
       )
     ))}
   </div>

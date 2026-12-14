@@ -94,110 +94,92 @@ export const fuegeCaseStudy = {
 
 export const hmsCaseStudy = {
   id: 'hms',
-  name: 'Oneflare HMS',
-  tagline: 'Hotel Management System',
+  name: 'Oneflare Chekka',
+  tagline: 'Hotel operations platform (formerly Oneflare HMS)',
   liveUrl: '#',
   githubUrl: '#',
-  stack: ['Next.js 14', 'TypeScript', 'TanStack Query', 'Axios', 'Tailwind CSS'],
+  stack: ['Next.js 16', 'React 19', 'TypeScript', 'TanStack Query', 'IndexedDB', 'Service worker (Serwist)', 'Tailwind CSS v4', 'Zod'],
   timeline: 'Mar 2026 – Present',
   role: 'Frontend Engineer',
-  status: 'Production · Private',
-  permission: 'Screenshots shown with permission from Oneflare Technologies',
+  status: 'In production · Private',
+  permission: 'Screenshots shown with permission from Oneflare Technologies. Taken on the test hotel, with account numbers and contact details hidden.',
 
   overview:
-    'HMS is a full hotel operations platform built for Oneflare Technologies. It covers reservations, housekeeping, maintenance, warehouse management, financials, and reporting across 9 operational modules. I joined as the frontend engineer responsible for building and maintaining the entire client-facing application.',
+    'Chekka (first built as Oneflare HMS) is the platform hotels use to run every department: the front desk, reservations, housekeeping, inventory and warehouse, purchasing, staff, payments and more than 20 reports, across one hotel or a group of branches. I joined as a frontend engineer in March 2026 and have written 176 of its 381 commits. Since the first version of this case study the app has grown from a reporting dashboard into a full operations tool: it now works offline, controls what each staff member can do down to single buttons, takes payments through its own wallet, prints receipts and purchase orders, and has an in-app help assistant.',
 
   problem:
-    'Hotel operations were being managed across disconnected tools: spreadsheets for inventory, separate systems for reservations, manual processes for reporting. The business needed a unified platform where every department could work from a single source of truth, with real-time data and exportable reports.',
+    'Hotels were running on disconnected tools: spreadsheets for stock, a separate booking system, manual reports. Moving them onto one platform raised harder problems than putting screens on top of an API. Front desks in Nigeria lose internet often, and a guest arriving cannot wait for the connection to come back. Several people edit the same rooms, rates and stock at once. Owners need to limit what each staff member can see and do, and to confirm sensitive actions. And the backend kept evolving underneath the frontend, so the UI had to keep up without breaking.',
 
   metrics: [
-    { value: '11',   label: 'Live report pages',      sub: 'Date filtering + CSV export' },
-    { value: '30+',  label: 'TanStack Query hooks',   sub: 'Custom hooks across 9 modules' },
-    { value: '9',    label: 'Operational modules',    sub: 'Reservations to financials' },
-    { value: '12+',  label: 'Production bugs fixed',  sub: 'API mismatches, cache, UI' },
+    { value: '65',   label: 'Screens',               sub: 'Front desk to settings' },
+    { value: '21',   label: 'Report pages',          sub: 'Date filters, CSV and print' },
+    { value: '22',   label: 'Actions that work offline', sub: 'Queued and synced later' },
+    { value: '176',  label: 'Commits by me',         sub: 'Of 381 in the project' },
   ],
 
   challenges: [
     {
-      id: 'stacked-modal',
-      title: 'Stacked modal: inline category creation',
+      id: 'offline',
+      title: 'Keeping the front desk working with no internet',
       problem:
-        'In the Warehouse module, users couldn\'t create a stock item if no categories existed yet. Navigating away to create a category lost all form state: a frustrating experience that blocked a core workflow.',
+        'When the connection dropped, staff could not check a guest in, take a booking or record a payment, and anything typed in was lost. For a hotel this is the worst possible moment to fail.',
       solution:
-        'Built a stacked modal pattern: a CreateCategoryModal opens on top of the AddItemModal. On save, it invalidates the TanStack Query cache for categories, which auto-refreshes the dropdown in the parent modal and auto-selects the newly created category. The user never leaves the form.',
-      outcome: 'Zero form state lost. Workflow unblocked. Pattern reused in 3 other modules.',
+        'Built an offline layer on IndexedDB and a service worker. Pages and the data behind them are cached ahead of time by a background cache warmer, so the app opens and searches offline. Changes go into a write queue and show up immediately, with a "Pending sync" badge. When the connection returns the queue drains in order, then a sync step pulls the server\'s version of each record and reconciles it with what the user saw. Records created offline keep a permanent marker so staff know where they came from.',
+      outcome: '22 kinds of action (guests, reservations, check-in and check-out, payments, rooms, rates, stock and more) now work offline. Tested end to end against the live API: offline create, reconnect, queue drains, UI matches the server.',
     },
     {
-      id: 'report-pages',
-      title: '11 report pages with consistent data patterns',
+      id: 'stale-writes',
+      title: 'Never overwriting someone else\'s work',
       problem:
-        'Each report page needed date range filtering, paginated data fetching, loading states, error states, and CSV export: built consistently across 11 different data domains.',
+        'Two staff editing the same room, rate plan or stock item meant the last save silently won. Separately, clicking outside a half-filled form closed it and threw the input away.',
       solution:
-        'Extracted a reusable report page pattern using TanStack Query with a shared date filter component. Each report page composes from the same building blocks but fetches from its own endpoint. CSV export uses a shared utility that serialises any query result to a downloadable file.',
-      outcome: 'All 11 report pages built with consistent UX. New reports can be added in under 2 hours.',
+        'Wired the backend\'s stale-write guard: every edit sends the version the user last saw, a conflicting save comes back refused with the current record, and the user gets a clear "someone else updated this" message instead of a silent overwrite. Added an unsaved-changes guard to every form modal so an outside click or Escape asks before discarding.',
+      outcome: 'No more silent overwrites on the seven most-edited record types, and 40 forms protected from accidental data loss.',
+    },
+    {
+      id: 'permissions',
+      title: 'Permissions down to single buttons',
+      problem:
+        'Owners needed far finer control than "can view this page". The first spec from the backend described 8 capabilities; testing against the live API showed 55 across 15 groups.',
+      solution:
+        'Rebuilt the role editor to load the capability list live from the API instead of a hard-coded copy, and gated actions like printing a purchase order or receiving goods on them. Sensitive actions by staff accounts (refunds, payments, expenses, purchase orders, receiving goods) ask for a staff PIN. Staff sign-in supports hotel geofencing, sending the device location and explaining clearly when someone is outside the allowed area.',
+      outcome: 'Owners can grant exactly what each role needs; the role editor stays correct as the backend adds capabilities, with no frontend release needed.',
+    },
+    {
+      id: 'wallet',
+      title: 'Taking payments through the hotel\'s own wallet',
+      problem:
+        'Payments were recorded by hand with no link to real money. The payment provider\'s API was new and its documentation was incomplete.',
+      solution:
+        'Built the wallet: provisioning, sub-wallets with their own virtual bank accounts, live balances, manual credits and settlement, and payment links sent to guests for a reservation. Ran the whole flow live and typed each response from what the API really returned rather than the docs.',
+      outcome: 'Working end to end on real accounts. Live testing caught a documentation error that would have blocked every virtual-account creation from the UI.',
     },
     {
       id: 'api-mismatches',
-      title: 'API contract mismatches in production',
+      title: 'Keeping up with a changing API',
       problem:
-        'Several backend API responses changed shape after I had already built the consuming components: field names renamed, nested objects flattened, arrays replaced with paginated wrappers. This caused silent failures in production.',
+        'Backend responses changed shape after screens were built: fields renamed, objects flattened, arrays replaced with paginated wrappers. This caused silent failures in production.',
       solution:
-        'Introduced a thin data-transformation layer between the API response and the component. Each TanStack Query hook now includes a select function that maps the raw API shape to the shape the component expects. API changes only require updating the select function, not the component.',
-      outcome: '12+ production bugs resolved. New API changes no longer break the UI.',
+        'Put a thin mapping step between each API response and the screen: every TanStack Query hook maps the raw shape to what the component expects. A backend change means updating one mapping, not the component.',
+      outcome: 'Dozens of QA and production bugs closed, and backend changes no longer break the UI.',
     },
   ],
 
   learnings: [
-    'TanStack Query\'s select option is underused. It\'s the cleanest way to decouple your UI from your API contract.',
-    'Stacked modals feel complex but the user experience payoff is significant. The pattern is worth the extra state management.',
-    'Building 11 report pages taught me that consistency is more valuable than per-page optimisation. Shared patterns compound.',
+    'Offline support is mostly about what happens when the connection comes back: ordering, conflicts and telling the user the truth about what has and hasn\'t synced.',
+    'Test against the live API before trusting the docs. The wallet enum bug and the 55 real capabilities were both found that way.',
+    'Small guards add up. An unsaved-changes prompt and a stale-write check prevent the bugs users remember most.',
+    'Shared patterns compound: 21 report pages built from the same filter, table, export and print pieces stay consistent and quick to extend.',
   ],
 
   screenshots: [
-  {
-    id: 'login',
-    path: '/images/hms/hms-login.png',
-    caption: 'Sign in page: split layout with HMS branding',
-  },
-  {
-    id: 'rooms-report',
-    path: '/images/hms/hms-rooms-report.png',
-    caption: 'Rooms report: occupancy stats and revenue table',
-  },
-  {
-    id: 'country-report',
-    path: '/images/hms/hms-country-report.png',
-    caption: 'Country report: branch revenue and occupancy by country',
-  },
-  {
-    id: 'monthly-sales-graph',
-    path: '/images/hms/hms-monthly-sales-graph.png',
-    caption: 'Monthly sales graph: revenue trend across months',
-  },
-  {
-    id: 'monthly-sales-table',
-    path: '/images/hms/hms-monthly-sales-table.png',
-    caption: 'Monthly sales table: rooms and services breakdown',
-  },
-  {
-    id: 'expenses',
-    path: '/images/hms/hms-expenses.png',
-    caption: 'Expenses report: summary cards with date-filtered table',
-  },
-  {
-    id: 'supplier',
-    path: '/images/hms/hms-supplier.png',
-    caption: 'Supplier management: searchable paginated table',
-  },
-  {
-    id: 'wallet',
-    path: '/images/hms/hms-wallet.png',
-    caption: 'Wallet: total balance with sub-wallet breakdown',
-  },
-  {
-    id: 'staff-login',
-    path: '/images/hms/hms-staff-login.png',
-    caption: 'Staff login: device tracking with MAC ID and IP address',
-  },
-],
+    { id: 'overview', path: '/images/hms/chekka-overview.webp', caption: 'Owner overview: revenue, occupancy and booking channels across every branch' },
+    { id: 'board', path: '/images/hms/chekka-board.webp', caption: 'Front-desk Board: arrivals, in-house guests, departures and balances, with refunds and actions in one place' },
+    { id: 'offline', path: '/images/hms/chekka-offline.webp', caption: 'Working offline: the app keeps running from its cache and queues changes to sync later' },
+    { id: 'assist', path: '/images/hms/chekka-assist.webp', caption: 'Chekka Assist: in-app help, with a person able to take over' },
+    { id: 'roles', path: '/images/hms/chekka-roles.webp', caption: 'Role editor: page permissions plus fine-grained capabilities loaded live from the API' },
+    { id: 'wallet', path: '/images/hms/chekka-wallet.webp', caption: 'Wallet: balances, sub-wallets with virtual accounts, payment links and payouts' },
+    { id: 'financial', path: '/images/hms/chekka-financial-statement.webp', caption: 'Financial statement: monthly sales, purchases, expenses and net income' },
+    { id: 'dark', path: '/images/hms/chekka-overview-dark.webp', caption: 'Dark mode' },
+  ],
 }
