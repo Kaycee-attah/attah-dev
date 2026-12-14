@@ -10,7 +10,7 @@ export const featuredProjects = [
     name: 'Amad Amillions: Tutoring Platform',
     type: 'Full-stack · Web + Android · Realtime',
     stack: ['Next.js 14', 'Convex', 'Capacitor', 'WebRTC'],
-    liveUrl: 'https://amad-amillions.vercel.app',
+    liveUrl: 'https://app.amadamillions.workers.dev',
     githubUrl: '#',
     overview: {
       title: 'Amad Amillions',
@@ -263,7 +263,7 @@ export const allProjects = [
     stack: ['Next.js 14', 'TypeScript', 'Convex', 'Capacitor', 'WebRTC', 'Playwright'],
     description:
       'Live tutoring business platform built end to end: intake, matching, scheduling, e-signed contracts, payments, recordings, in-browser audio classes and a team workspace. One codebase for web and Android; 7 roles enforced in every backend function.',
-    liveUrl: 'https://amad-amillions.vercel.app',
+    liveUrl: 'https://app.amadamillions.workers.dev',
     githubUrl: '#',
     metrics: [
       { value: '7', label: 'Roles' },
@@ -344,7 +344,7 @@ export const allProjects = [
     stack: ['Kotlin', 'Jetpack Compose', 'Next.js', 'Supabase'],
     description:
       'Saves what you copy and gets it back on any device: offline vault on the phone, a local Wi-Fi web view for the laptop, and cloud sync through Supabase.',
-    liveUrl: 'https://stash-phi-seven.vercel.app',
+    liveUrl: 'https://stash-vault-e14.pages.dev',
     githubUrl: '#',
     metrics: [],
   },
@@ -479,7 +479,7 @@ export const allProjects = [
     stack: ['React', 'WebRTC', 'WebSockets', 'Node.js'],
     description:
       'Two people watch the same local video in sync, with latency compensation, drift correction, WebRTC voice/video and synced reactions. The media never leaves either device.',
-    liveUrl: 'https://watch-together-nj57.onrender.com',
+    liveUrl: 'https://watch-together-bp8.pages.dev',
     githubUrl: 'https://github.com/Kaycee-attah/Watch_Together',
     metrics: [],
   },
@@ -512,7 +512,7 @@ export const allProjects = [
     stack: ['React', 'Vite', 'WCAG AA'],
     description:
       'Full CRUD invoice app with Draft/Pending/Paid workflow, light/dark mode with zero flash, and WCAG AA verified across 21 colour pairs.',
-    liveUrl: 'https://stage-2-drab.vercel.app',
+    liveUrl: 'https://invoice-app-hng.pages.dev',
     githubUrl: 'https://github.com/Kaycee-attah/STAGE_2',
     metrics: [
       { value: '21', label: 'Colour pairs verified' },
@@ -543,7 +543,7 @@ export const allProjects = [
     stack: ['React', 'Node.js', 'Payaza'],
     description:
       'Blood donation platform built under hackathon time limits: donor sign-up, an admin approval dashboard and a Payaza payout flow for donor rewards.',
-    liveUrl: 'https://blood-worth.vercel.app',
+    liveUrl: 'https://blood-worth.pages.dev',
     githubUrl: 'https://github.com/Kaycee-attah/BloodWorth',
     metrics: [],
   },
