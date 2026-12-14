@@ -409,7 +409,7 @@ export const allProjects = [
     stack: ['Next.js', 'TypeScript'],
     description:
       'Free tool that estimates tax on naira and dollar income under the Nigeria Tax Act 2025, with a band-by-band breakdown. The tax engine is unit-tested against PwC and KPMG worked examples.',
-    liveUrl: 'https://naijafreelancertax.vercel.app',
+    liveUrl: 'https://naijafreelancertax.pages.dev',
     githubUrl: '#',
     metrics: [],
   },
